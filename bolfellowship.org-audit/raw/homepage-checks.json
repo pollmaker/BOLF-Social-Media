@@ -1,0 +1,146 @@
+{
+  "url": "https://bolfellowship.org/",
+  "source": "file",
+  "status_code": null,
+  "headers_available": false,
+  "facts": {
+    "title": "Bread of Life Fellowship Church | Wayne, NJ",
+    "title_length": 43,
+    "title_count": 1,
+    "meta_description": "Join Bread of Life Fellowship Church in Wayne, NJ Sundays at 12:00 PM for expository biblical preaching, reverent worship, and fellowship. All are welcome!",
+    "meta_description_length": 155,
+    "h1": [
+      "Prayer, Planning, and Executions",
+      "Our Lord's Day sermon is online!",
+      "Worship Service"
+    ],
+    "h1_count": 3,
+    "heading_level_skips": 0,
+    "template_heading_level_skips": 0,
+    "canonical": "https://bolfellowship.org/",
+    "canonical_status": "self",
+    "canonical_note": null,
+    "meta_robots": "robots: max-image-preview:large",
+    "x_robots_tag": null,
+    "x_robots_other_agents": [],
+    "hreflang_count": 0,
+    "lang": "en-US",
+    "has_doctype": true,
+    "meta_charset": "utf-8",
+    "header_charset": null,
+    "has_viewport": true,
+    "images": {
+      "total": 7,
+      "missing_alt": 0,
+      "empty_alt": 0,
+      "missing_dimensions": 7,
+      "first_image_lazy": false
+    },
+    "links": {
+      "total": 53,
+      "without_text": 10,
+      "generic_anchor": 1,
+      "http_on_https": 0
+    },
+    "mixed_content": 0,
+    "url": {
+      "length": 26,
+      "query_params": []
+    },
+    "html_bytes": 61332,
+    "dom": {
+      "nodes": 291,
+      "max_depth": 10,
+      "max_children": 49,
+      "widest_element": "head"
+    },
+    "open_graph": {
+      "og:type": "website",
+      "og:title": "Bread of Life Fellowship Church | Wayne, NJ",
+      "og:description": "Join Bread of Life Fellowship Church in Wayne, NJ Sundays at 12:00 PM for expository biblical preaching, reverent worship, and fellowship. All are welcome!",
+      "og:url": "https://bolfellowship.org",
+      "og:image": "https://media.bolfellowship.org/BOL_icon.png"
+    },
+    "jsonld_blocks": 0,
+    "jsonld_invalid": 0,
+    "word_count": 77,
+    "words_measured": true,
+    "title_relevance": 0.2,
+    "description_relevance": 0.31
+  },
+  "findings": [
+    {
+      "id": "images-missing-dimensions",
+      "severity": "Medium",
+      "message": "Some images have no width and height attributes, which lets the layout shift while they load.",
+      "evidence": "7 of 7 images: https://media.bolfellowship.org/cropped-BOL_logo.png, https://media.bolfellowship.org/unnamed-1024x424.jpg, https://media.bolfellowship.org/VII.png, https://media.bolfellowship.org/D...",
+      "count": 7
+    },
+    {
+      "id": "links-without-text",
+      "severity": "Medium",
+      "message": "Some links have no accessible text: no link text, no label and no image alt text.",
+      "evidence": "10 link(s): https://www.facebook.com/bolfellowship, https://www.YouTube.com/BOLFNJ, https://www.SermonAudio.com/source_detail.asp?sourceid=br..., https://www.twitter.com/bolfnj, https://www.sermona...",
+      "count": 10
+    },
+    {
+      "id": "thin-content",
+      "severity": "Medium",
+      "message": "The page has fewer than 200 words of visible body text. Google has no minimum word count, so this is not a ranking rule. Check that the page fully answers what a visitor came for.",
+      "evidence": "77 words of visible body text"
+    },
+    {
+      "id": "title-not-reflected-in-content",
+      "severity": "Medium",
+      "message": "Most significant words of the title do not appear in the visible page text.",
+      "evidence": "20% of title terms found in the body; missing: bread, church, fellowship, life"
+    },
+    {
+      "id": "multiple-h1",
+      "severity": "Low",
+      "message": "The page has more than one H1. Google says there is no ideal number of headings, so this does not affect Search on its own. Check that the most prominent heading names the page.",
+      "evidence": "3 H1 headings: Prayer, Planning, and Executions, Our Lord's Day sermon is online!, Worship Service",
+      "count": 3
+    },
+    {
+      "id": "generic-anchor-text",
+      "severity": "Low",
+      "message": "Some links in the content use generic text such as \"click here\", which says nothing about where they lead.",
+      "evidence": "1 link(s): \"Read More\" to https://bolfellowship.org/posts/prayer-pla...",
+      "count": 1
+    }
+  ],
+  "not_checked": [
+    {
+      "id": "noindex-header",
+      "reason": "no response headers were supplied"
+    },
+    {
+      "id": "charset-mismatch",
+      "reason": "no response headers were supplied"
+    }
+  ],
+  "thresholds": {
+    "title_min_chars": 30,
+    "title_max_chars": 60,
+    "meta_description_min_chars": 120,
+    "meta_description_max_chars": 160,
+    "url_max_chars": 100,
+    "html_max_bytes": 2000000,
+    "thin_content_min_words": 200,
+    "dom_max_depth": 32,
+    "dom_max_children": 60,
+    "title_relevance_min": 0.3,
+    "description_relevance_min": 0.2,
+    "relevance_min_words": 50,
+    "evidence_max_chars": 200
+  },
+  "summary": {
+    "Critical": 0,
+    "High": 0,
+    "Medium": 4,
+    "Low": 2,
+    "total": 6,
+    "checks_run": 45
+  }
+}
