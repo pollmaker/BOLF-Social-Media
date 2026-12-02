@@ -1,0 +1,2745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-J61vvaF7rmIbT92heCvhnUmlftOH7FNTBReZsOwc7D0='; img-src data:;">
+<title>bolfellowship.org - SEO Audit Report</title>
+<style>
+  :root {
+    --bg-canvas: #f4f2ec;
+    --bg-surface: #ffffff;
+    --bg-subtle: #faf9f7;
+    --bg-header-row: #f7f6f3;
+    --bg-stripe: #fdfcfa;
+    --text-main: #1e293b;
+    --text-strong: #0f172a;
+    --text-body: #334155;
+    --text-muted: #6b7280;
+    --border-warm: #d6d3cc;
+    --border-light: #e5e7eb;
+    --brand-navy: #1e3a5f;
+    --brand-gold: #b8860b;
+    --brand-green: #2d6a4f;
+    --brand-amber: #d4740e;
+    --brand-red: #c53030;
+    --bg-highlight: #fef3c7;
+    --bg-critical: #fef2f2;
+    --bg-success: #f0fdf4;
+    --bg-high: #fdf8ef;
+    --bg-medium: #f0f4f8;
+    --code-bg: #1e293b;
+    --code-fg: #e2e8f0;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 18mm 25mm 18mm;
+    @bottom-center {
+      content: "Page " counter(page) " of " counter(pages);
+      font-size: 9pt;
+      color: #6b7280;
+      font-family: 'DejaVu Serif', 'Times New Roman', Georgia, serif;
+    }
+    @bottom-left {
+      content: "Confidential";
+      font-size: 7.5pt;
+      color: #6b7280;
+      font-family: 'DejaVu Serif', 'Times New Roman', Georgia, serif;
+    }
+    @bottom-right {
+      content: "bolfellowship.org SEO Audit Report";
+      font-size: 8pt;
+      color: #6b7280;
+      font-family: 'DejaVu Serif', 'Times New Roman', Georgia, serif;
+    }
+  }
+
+  @page cover {
+    margin: 0;
+    @bottom-left { content: none; }
+    @bottom-center { content: none; }
+    @bottom-right { content: none; }
+  }
+
+  @page :first {
+    margin: 0;
+    @bottom-left { content: none; }
+    @bottom-center { content: none; }
+    @bottom-right { content: none; }
+  }
+
+  @page toc {
+    @bottom-center {
+      content: counter(page);
+      font-size: 9pt;
+      color: #6b7280;
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Times New Roman', 'DejaVu Serif', Georgia, serif;
+    font-size: 10pt;
+    line-height: 1.55;
+    color: var(--text-main);
+    background: var(--bg-surface);
+  }
+
+  /* --- Title Page (Clean Editorial Executive Cover) --- */
+  .title-page {
+    background: #ffffff;
+    color: #1a1a2e;
+    text-align: left;
+    position: relative;
+    padding: 0;
+    border-top: 5mm solid #1e3a5f;
+  }
+
+  .cover-gold-rule {
+    height: 1.2mm;
+    background: #b8860b;
+    width: 100%;
+  }
+
+  .cover-inner {
+    padding: 13mm 18mm 10mm 18mm;
+  }
+
+  .cover-meta-row {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    margin-bottom: 5mm;
+  }
+
+  .cover-meta-left {
+    display: table-cell;
+    vertical-align: middle;
+    text-align: left;
+  }
+
+  .cover-meta-right {
+    display: table-cell;
+    vertical-align: middle;
+    text-align: right;
+    font-size: 8.5pt;
+    color: #6b7280;
+  }
+
+  .title-page .badge {
+    display: inline-block;
+    background: #faf9f7;
+    border: 1px solid #d6d3cc;
+    border-radius: 14px;
+    padding: 3px 12px;
+    font-size: 8pt;
+    font-weight: bold;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: #1e3a5f;
+  }
+
+  .title-page h1 {
+    font-size: 26pt;
+    font-weight: bold;
+    margin-bottom: 2.5mm;
+    letter-spacing: -0.4px;
+    line-height: 1.15;
+    color: #1a1a2e;
+    overflow-wrap: anywhere;
+  }
+
+  .title-page .subtitle {
+    font-size: 12pt;
+    color: #4a5568;
+    margin-bottom: 3mm;
+    font-weight: 400;
+  }
+
+  .title-page .prepared-by {
+    font-size: 9.5pt;
+    color: #4a5568;
+    margin-bottom: 3.5mm;
+  }
+
+  .cover-url-row {
+    margin-bottom: 4mm;
+  }
+
+  .title-page .url {
+    display: inline-block;
+    font-size: 9.5pt;
+    color: #1e3a5f;
+    padding: 1.5mm 4mm;
+    border: 1px solid #d6d3cc;
+    border-radius: 5px;
+    background: #faf9f7;
+    overflow-wrap: anywhere;
+    margin-right: 2.5mm;
+    vertical-align: middle;
+  }
+
+  .cover-type-tag {
+    display: inline-block;
+    font-size: 8pt;
+    font-weight: bold;
+    color: #4a5568;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 1.2mm 3mm;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    vertical-align: middle;
+  }
+
+  .cover-hero {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    margin: 4mm 0;
+    padding: 4mm 0;
+    border-top: 1px solid #e5e7eb;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  .cover-hero-left {
+    display: table-cell;
+    width: 38%;
+    vertical-align: middle;
+    text-align: center;
+    padding-right: 3mm;
+  }
+
+  .cover-hero-right {
+    display: table-cell;
+    width: 62%;
+    vertical-align: middle;
+    padding-left: 3mm;
+  }
+
+  .cover-ring-label {
+    font-size: 8.5pt;
+    color: #4a5568;
+    margin-top: 1.5mm;
+    font-weight: bold;
+  }
+
+  .cover-status-pill {
+    display: inline-block;
+    margin-top: 1.5mm;
+    padding: 1mm 3.5mm;
+    border-radius: 12px;
+    font-size: 8pt;
+    font-weight: bold;
+    letter-spacing: 0.3px;
+  }
+
+  .cover-fallback-panel {
+    background: #faf9f7;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 3.5mm 4.5mm;
+    text-align: left;
+  }
+
+  .cover-fallback-title {
+    font-size: 8pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #1e3a5f;
+    margin-bottom: 2.5mm;
+  }
+
+  .cover-mini-row {
+    margin-bottom: 2mm;
+    font-size: 8.5pt;
+    color: #334155;
+  }
+
+  .cover-mini-track {
+    background: #e2e8f0;
+    border-radius: 3px;
+    height: 6px;
+    width: 100%;
+    margin-top: 1mm;
+    overflow: hidden;
+  }
+
+  .cover-mini-fill {
+    height: 6px;
+    border-radius: 3px;
+  }
+
+  .cover-kpi-strip {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    margin: 4mm 0;
+  }
+
+  .cover-kpi-cell {
+    display: table-cell;
+    vertical-align: top;
+    padding: 0 1.5mm;
+  }
+
+  .cover-kpi-cell:first-child {
+    padding-left: 0;
+  }
+
+  .cover-kpi-cell:last-child {
+    padding-right: 0;
+  }
+
+  .cover-kpi-card {
+    background: #faf9f7;
+    border: 1px solid #e2e8f0;
+    border-top: 2.5px solid #1e3a5f;
+    border-radius: 5px;
+    padding: 2.5mm 2mm;
+    text-align: center;
+  }
+
+  .cover-kpi-val {
+    font-family: 'DejaVu Sans Mono', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 13pt;
+    font-weight: bold;
+    color: #1a1a2e;
+    line-height: 1.2;
+  }
+
+  .cover-kpi-lbl {
+    font-size: 7pt;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-top: 1mm;
+  }
+
+  .cover-takeaway {
+    background: #faf9f7;
+    border: 1px solid #e2e8f0;
+    border-left: 3.5px solid #1e3a5f;
+    border-radius: 4px;
+    padding: 3.5mm 5mm;
+    margin-top: 4mm;
+    text-align: left;
+  }
+
+  .cover-takeaway-title {
+    font-size: 8pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #1e3a5f;
+    margin-bottom: 1.5mm;
+  }
+
+  .cover-verdict {
+    font-size: 9pt;
+    line-height: 1.42;
+    color: #334155;
+    margin-bottom: 2mm;
+  }
+
+  .cover-priority-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .cover-priority-list li {
+    font-size: 8.5pt;
+    line-height: 1.38;
+    color: #1e293b;
+    margin-bottom: 1.2mm;
+  }
+
+  .cover-priority-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    margin-right: 5px;
+    vertical-align: middle;
+  }
+
+  .cover-priority-sev {
+    display: inline-block;
+    font-size: 7pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    padding: 0.5px 5px;
+    border-radius: 3px;
+    color: #ffffff;
+    margin-right: 5px;
+    vertical-align: middle;
+  }
+
+  .cover-footer {
+    display: table;
+    width: 100%;
+    margin-top: 5mm;
+    padding-top: 3mm;
+    border-top: 1px solid #d6d3cc;
+    font-size: 8pt;
+    color: #6b7280;
+  }
+
+  .cover-footer-left {
+    display: table-cell;
+    vertical-align: middle;
+    text-align: left;
+  }
+
+  .cover-footer-right {
+    display: table-cell;
+    vertical-align: middle;
+    text-align: right;
+  }
+
+  /* --- Table of Contents --- */
+  .toc-page {
+    page: toc;
+    page-break-before: always;
+  }
+
+  .toc-page h2 {
+    font-size: 18pt;
+    color: var(--brand-navy);
+    margin-bottom: 8mm;
+    padding-bottom: 3mm;
+    border-bottom: 2px solid var(--brand-navy);
+    page-break-after: avoid;
+  }
+
+  .toc-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .toc-list li {
+    padding: 1.3mm 0;
+    border-bottom: 1px solid var(--border-light);
+    overflow: hidden;
+  }
+
+  .toc-list li.toc-section {
+    font-weight: bold;
+    font-size: 10.5pt;
+    padding-top: 2.8mm;
+    color: var(--text-strong);
+  }
+
+  .toc-list li.toc-sub {
+    padding-left: 8mm;
+    font-size: 9.5pt;
+    color: var(--text-body);
+  }
+
+  .toc-list a.toc-link {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .toc-list a.toc-link:hover {
+    text-decoration: underline;
+  }
+
+  .toc-score {
+    display: inline-block;
+    float: right;
+    padding: 1px 8px;
+    border-radius: 10px;
+    font-size: 9pt;
+    font-weight: bold;
+    color: white;
+    margin-left: 3mm;
+  }
+
+  .score-good { background: #2d6a4f; }
+  .score-warn { background: #d4740e; }
+  .score-bad { background: #c53030; }
+
+  /* --- Section Styles --- */
+  div.section {
+    page-break-before: always;
+  }
+
+  div.section.section-trailing {
+    page-break-before: auto;
+  }
+
+  .section-header {
+    background: var(--bg-subtle);
+    border-left: 4px solid var(--brand-navy);
+    padding: 4mm 5.5mm;
+    margin-bottom: 4.5mm;
+    page-break-after: avoid;
+  }
+
+  .section-header-row {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+  }
+
+  .section-header-title {
+    display: table-cell;
+    vertical-align: middle;
+  }
+
+  .section-header h2 {
+    font-size: 16pt;
+    color: var(--text-strong);
+    margin-bottom: 0;
+  }
+
+  .section-header .section-score {
+    display: table-cell;
+    vertical-align: middle;
+    text-align: right;
+    width: 30mm;
+    font-size: 12pt;
+    font-weight: bold;
+    white-space: nowrap;
+  }
+
+  h3 {
+    font-size: 12pt;
+    color: var(--brand-navy);
+    margin-top: 6mm;
+    margin-bottom: 3mm;
+    padding-bottom: 1.5mm;
+    border-bottom: 1px solid var(--border-warm);
+    page-break-after: avoid;
+  }
+
+  h4 {
+    font-size: 10.5pt;
+    color: var(--text-body);
+    margin-top: 4mm;
+    margin-bottom: 2mm;
+    page-break-after: avoid;
+  }
+
+  p {
+    margin-bottom: 3mm;
+    color: var(--text-body);
+    orphans: 2;
+    widows: 2;
+  }
+
+  .highlight {
+    background: var(--bg-highlight);
+    border-left: 3px solid var(--brand-amber);
+    padding: 2.5mm 4mm;
+    margin: 3mm 0;
+    font-size: 9.5pt;
+    color: var(--text-main);
+  }
+
+  .critical-box {
+    background: var(--bg-critical);
+    border-left: 3px solid var(--brand-red);
+    padding: 2.5mm 4mm;
+    margin: 3mm 0;
+    font-size: 9.5pt;
+    color: var(--text-main);
+  }
+
+  .success-box {
+    background: var(--bg-success);
+    border-left: 3px solid var(--brand-green);
+    padding: 2.5mm 4mm;
+    margin: 3mm 0;
+    font-size: 9.5pt;
+    color: var(--text-main);
+  }
+
+  .highlight ul,
+  .highlight ol,
+  .critical-box ul,
+  .critical-box ol,
+  .success-box ul,
+  .success-box ol {
+    margin-bottom: 0;
+  }
+
+  .highlight li:last-child,
+  .critical-box li:last-child,
+  .success-box li:last-child {
+    margin-bottom: 0;
+  }
+
+  /* --- Tables --- */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 4mm 0 6mm 0;
+    font-size: 9pt;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  td,
+  th {
+    orphans: 3;
+    widows: 3;
+  }
+
+  thead th {
+    background: var(--bg-header-row);
+    color: var(--text-strong);
+    font-weight: bold;
+    padding: 3mm 3.5mm;
+    text-align: left;
+    border-bottom: 2px solid var(--border-warm);
+    font-size: 8.5pt;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+
+  tbody td {
+    padding: 2.5mm 3mm;
+    border-bottom: 1px solid var(--border-light);
+    vertical-align: top;
+    overflow-wrap: break-word;
+  }
+
+  tbody tr:nth-child(even) {
+    background: var(--bg-stripe);
+  }
+
+  table.compact-table {
+    margin: 2.5mm 0 4mm 0;
+    font-size: 8.75pt;
+  }
+
+  table.compact-table thead th {
+    padding: 2.2mm 3mm;
+  }
+
+  table.compact-table tbody td {
+    padding: 1.8mm 3mm;
+  }
+
+  #sec-1 h3 {
+    margin-top: 4mm;
+    margin-bottom: 2.2mm;
+  }
+
+  #sec-1 .svg-chart-wrap {
+    padding: 2mm 3mm;
+    margin: 2mm 0;
+  }
+
+  .wb-validation-banner {
+    max-width: 960px;
+    margin: 12px auto 0 auto;
+    padding: 10px 16px;
+    border-radius: 6px;
+    background: var(--bg-highlight);
+    border: 1px solid var(--brand-amber);
+    border-left: 4px solid var(--brand-amber);
+    color: var(--text-main);
+    font-size: 13px;
+  }
+
+  .num {
+    font-family: 'DejaVu Sans Mono', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .status-pass {
+    color: var(--brand-green);
+    font-weight: bold;
+  }
+
+  .status-fail {
+    color: var(--brand-red);
+    font-weight: bold;
+  }
+
+  .status-warn {
+    color: var(--brand-amber);
+    font-weight: bold;
+  }
+
+  .status-partial {
+    color: #4a5568;
+    font-weight: bold;
+  }
+
+  /* --- Charts --- */
+  .chart-container {
+    text-align: center;
+    margin: 4mm 0;
+  }
+
+  .chart-container img,
+  .chart-container svg {
+    max-width: 100%;
+    max-height: 120mm;
+    height: auto;
+  }
+
+  .svg-chart-wrap {
+    background: #ffffff;
+    color: #1e293b;
+    border: 1px solid var(--border-warm);
+    border-radius: 6px;
+    padding: 2.5mm 3.5mm;
+    margin: 3mm 0;
+  }
+
+  .svg-chart-wrap .quadrant-legend {
+    color: #334155;
+  }
+
+  .svg-chart-wrap .chart-caption {
+    color: #4b5563;
+  }
+
+  .svg-chart-wrap .quadrant-tag {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+    color: #475569;
+  }
+
+  .chart-caption {
+    font-size: 8.5pt;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-top: 2mm;
+    text-align: center;
+  }
+
+  .chart-half {
+    display: inline-block;
+    width: 48%;
+    vertical-align: top;
+    text-align: center;
+    margin: 2mm 0;
+  }
+
+  .chart-half img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* --- Multi-column layouts --- */
+  .two-col {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    margin: 3mm 0;
+  }
+
+  .two-col .col {
+    display: table-cell;
+    vertical-align: top;
+    padding: 0 2mm;
+  }
+
+  .four-col {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    margin: 3mm 0;
+  }
+
+  .four-col .col {
+    display: table-cell;
+    vertical-align: top;
+    padding: 0 1.5mm;
+  }
+
+  /* --- Metric Cards --- */
+  .metric-card {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-warm);
+    border-radius: 6px;
+    padding: 2.5mm 3mm;
+    text-align: center;
+    margin: 2mm 0;
+  }
+
+  .metric-card .value {
+    font-size: 14pt;
+    font-weight: bold;
+    line-height: 1.2;
+  }
+
+  .metric-card .label {
+    font-size: 7.5pt;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 1mm;
+  }
+
+  /* --- Action Plan & Findings --- */
+  .action-item {
+    background: var(--bg-subtle);
+    border-radius: 4px;
+    padding: 3mm 4mm;
+    margin: 3mm 0;
+    border-left: 3px solid #cbd5e1;
+  }
+
+  .action-item.critical {
+    border-left-color: #c53030;
+    background: var(--bg-critical);
+  }
+
+  .action-item.high {
+    border-left-color: #d4740e;
+    background: var(--bg-high);
+  }
+
+  .action-item.medium {
+    border-left-color: var(--brand-navy);
+    background: var(--bg-medium);
+  }
+
+  .action-item.low {
+    border-left-color: #2d6a4f;
+    background: var(--bg-subtle);
+  }
+
+  .action-item h4 {
+    margin-top: 0;
+    margin-bottom: 1.5mm;
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .action-item .effort,
+  .roadmap-phase .effort {
+    font-size: 8.5pt;
+    color: var(--text-muted);
+    float: right;
+  }
+
+  .priority-tag {
+    display: inline-block;
+    padding: 0.5mm 3mm;
+    border-radius: 3px;
+    font-size: 8pt;
+    font-weight: bold;
+    color: white;
+    margin-right: 2mm;
+    vertical-align: middle;
+  }
+
+  .priority-critical { background: #c53030; }
+  .priority-high { background: #d4740e; }
+  .priority-medium { background: var(--brand-navy); color: #ffffff; }
+  .priority-low { background: #2d6a4f; }
+
+  /* --- Fix Kit & Code Blocks --- */
+  .fix-card {
+    border: 1px solid var(--border-warm);
+    border-radius: 6px;
+    background: var(--bg-subtle);
+    padding: 3mm 4mm;
+    margin: 4mm 0;
+  }
+
+  .fix-card-header {
+    display: table;
+    width: 100%;
+    margin-bottom: 2mm;
+  }
+
+  .fix-card-title {
+    display: table-cell;
+    vertical-align: middle;
+    font-weight: bold;
+    color: var(--text-strong);
+  }
+
+  .fix-card-actions {
+    display: table-cell;
+    vertical-align: middle;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .fix-meta {
+    font-size: 8.5pt;
+    color: var(--text-muted);
+    margin-bottom: 2mm;
+  }
+
+  .code-block {
+    background: var(--code-bg);
+    color: var(--code-fg);
+    padding: 3mm 4mm;
+    border-radius: 4px;
+    font-family: 'DejaVu Sans Mono', ui-monospace, monospace;
+    font-size: 8pt;
+    line-height: 1.6;
+    margin: 3mm 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+
+  /* --- Divider --- */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border-warm);
+    margin: 5mm 0;
+  }
+
+  /* --- Roadmap --- */
+  .roadmap-phase {
+    background: var(--bg-subtle);
+    border-radius: 6px;
+    padding: 4mm 5mm;
+    margin: 4mm 0;
+    border: 1px solid var(--border-warm);
+  }
+
+  .roadmap-phase h4 {
+    margin-top: 0;
+    border-bottom: none;
+    color: var(--brand-navy);
+  }
+
+  .roadmap-phase ul {
+    margin: 2mm 0 0 5mm;
+    padding: 0;
+  }
+
+  .roadmap-phase li {
+    margin-bottom: 1.5mm;
+    font-size: 9.5pt;
+    color: var(--text-body);
+  }
+
+  /* --- Lists --- */
+  ul {
+    margin-left: 5mm;
+    margin-bottom: 3mm;
+    orphans: 2;
+    widows: 2;
+  }
+
+  ol {
+    margin-left: 6mm;
+    margin-bottom: 3mm;
+    orphans: 2;
+    widows: 2;
+  }
+
+  li {
+    margin-bottom: 1.5mm;
+  }
+
+  /* --- Quadrant Legend & Visual Proof Gallery --- */
+  .quadrant-legend {
+    list-style: none;
+    margin: 3mm 0 1mm 0;
+    padding: 0;
+    font-size: 8.5pt;
+    color: var(--text-body);
+  }
+
+  .quadrant-legend li {
+    margin-bottom: 1.2mm;
+    line-height: 1.4;
+  }
+
+  .quadrant-num {
+    display: inline-block;
+    min-width: 16px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: var(--brand-navy);
+    color: #ffffff;
+    font-size: 7.5pt;
+    font-weight: bold;
+    text-align: center;
+    margin-right: 4px;
+  }
+
+  .quadrant-tag {
+    display: inline-block;
+    padding: 0.5px 5px;
+    border-radius: 3px;
+    font-size: 7.5pt;
+    font-weight: bold;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-warm);
+    color: var(--text-muted);
+    margin-left: 4px;
+  }
+
+  .screenshot-row {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    margin: 3mm 0;
+  }
+
+  .screenshot-cell {
+    display: table-cell;
+    width: 50%;
+    vertical-align: top;
+    padding: 0 2mm;
+  }
+
+  .screenshot-card {
+    border: 1px solid var(--border-warm);
+    border-radius: 6px;
+    background: var(--bg-subtle);
+    padding: 3mm;
+  }
+
+  .screenshot-card-head {
+    margin-bottom: 2mm;
+    font-size: 8.5pt;
+    color: var(--text-strong);
+    font-weight: bold;
+  }
+
+  .viewport-badge {
+    display: inline-block;
+    padding: 0.5mm 2.5mm;
+    border-radius: 3px;
+    font-size: 7.5pt;
+    font-weight: bold;
+    color: #ffffff;
+    margin-right: 2mm;
+    text-transform: uppercase;
+  }
+
+  .viewport-desktop { background: var(--brand-navy); color: #ffffff; }
+  .viewport-mobile { background: #2d6a4f; }
+  .viewport-tablet { background: #b8860b; }
+
+  .screenshot-img,
+  .screenshot-card img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: 76mm;
+    height: auto;
+    margin: 0 auto;
+    object-fit: contain;
+    border: 1px solid var(--border-light);
+    border-radius: 4px;
+    background: #ffffff;
+  }
+
+  .screenshot-caption {
+    font-size: 8.5pt;
+    color: var(--text-muted);
+    margin-top: 2mm;
+    font-style: italic;
+  }
+
+  /* --- Data freshness --- */
+  .data-freshness {
+    font-size: 8pt;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-top: 4mm;
+    padding-top: 2mm;
+    border-top: 1px solid var(--border-warm);
+  }
+
+  /* --- Print Layout (WeasyPrint A4) --- */
+  @media print {
+    :root,
+    :root[data-theme="dark"],
+    [data-theme="dark"] {
+      --bg-canvas: #ffffff;
+      --bg-surface: #ffffff;
+      --bg-subtle: #faf9f7;
+      --bg-header-row: #f7f6f3;
+      --bg-stripe: #fdfcfa;
+      --text-main: #1e293b;
+      --text-strong: #0f172a;
+      --text-body: #334155;
+      --text-muted: #6b7280;
+      --border-warm: #d6d3cc;
+      --border-light: #e5e7eb;
+      --brand-navy: #1e3a5f;
+      --brand-gold: #b8860b;
+      --brand-green: #2d6a4f;
+      --brand-amber: #d4740e;
+      --brand-red: #c53030;
+      --bg-highlight: #fef3c7;
+      --bg-critical: #fef2f2;
+      --bg-success: #f0fdf4;
+      --bg-high: #fdf8ef;
+      --bg-medium: #f0f4f8;
+      --code-bg: #1e293b;
+      --code-fg: #e2e8f0;
+    }
+
+    .no-print,
+    .workbench-toolbar,
+    .wb-toolbar,
+    .remediation-check,
+    .copy-code-btn {
+      display: none !important;
+    }
+
+    .action-item.wb-hidden,
+    .finding-item.wb-hidden,
+    .category-block.wb-hidden,
+    .wb-hidden {
+      display: block !important;
+    }
+
+    .wb-empty-state,
+    .wb-empty-state.wb-hidden {
+      display: none !important;
+    }
+
+    .finding-item.is-resolved,
+    .action-check-item.is-resolved {
+      opacity: 1 !important;
+    }
+
+    body {
+      background: #ffffff;
+      color: #1e293b;
+    }
+
+    .report-shell {
+      max-width: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .title-page {
+      page: cover;
+      width: 210mm;
+      min-height: 0;
+      height: auto;
+      padding: 0;
+    }
+
+    .toc-list a.toc-link::after {
+      content: "  " target-counter(attr(href), page);
+      float: right;
+      color: #6b7280;
+      font-weight: normal;
+      font-size: 9pt;
+      margin-left: 3mm;
+    }
+  }
+
+  /* --- Interactive Screen Workbench --- */
+  @media screen {
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg-canvas: #0f172a;
+        --bg-surface: #1e293b;
+        --bg-subtle: #162032;
+        --bg-header-row: #243247;
+        --bg-stripe: #1a2638;
+        --text-main: #e2e8f0;
+        --text-strong: #f8fafc;
+        --text-body: #cbd5e1;
+        --text-muted: #94a3b8;
+        --border-warm: #334155;
+        --border-light: #2d3b50;
+        --brand-navy: #60a5fa;
+        --brand-gold: #eab308;
+        --brand-green: #4ade80;
+        --brand-amber: #fbbf24;
+        --brand-red: #f87171;
+        --bg-highlight: #3a2d13;
+        --bg-critical: #3b1a1f;
+        --bg-success: #143225;
+        --bg-high: #382817;
+        --bg-medium: #1a2c44;
+        --code-bg: #0b1120;
+        --code-fg: #e2e8f0;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg-canvas: #0f172a;
+      --bg-surface: #1e293b;
+      --bg-subtle: #162032;
+      --bg-header-row: #243247;
+      --bg-stripe: #1a2638;
+      --text-main: #e2e8f0;
+      --text-strong: #f8fafc;
+      --text-body: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-warm: #334155;
+      --border-light: #2d3b50;
+      --brand-navy: #60a5fa;
+      --brand-gold: #eab308;
+      --brand-green: #4ade80;
+      --brand-amber: #fbbf24;
+      --brand-red: #f87171;
+      --bg-highlight: #3a2d13;
+      --bg-critical: #3b1a1f;
+      --bg-success: #143225;
+      --bg-high: #382817;
+      --bg-medium: #1a2c44;
+      --code-bg: #0b1120;
+      --code-fg: #e2e8f0;
+    }
+
+    body {
+      background: var(--bg-canvas);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Georgia, serif;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--brand-navy);
+    }
+
+    .wb-empty-state {
+      padding: 12px 16px;
+      border: 1px dashed var(--border-warm);
+      border-radius: 6px;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      text-align: center;
+      margin: 12px 0;
+    }
+
+    .report-shell {
+      max-width: 960px;
+      margin: 0 auto 48px auto;
+      padding: 0 20px;
+    }
+
+    .title-page,
+    .toc-page,
+    div.section {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-warm);
+      border-radius: 10px;
+      padding: 28px 32px;
+      margin: 20px 0;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    .title-page {
+      background: #ffffff;
+      color: #1a1a2e;
+      padding: 0;
+      border-top: 6px solid #1e3a5f;
+      overflow: hidden;
+    }
+
+    .cover-inner {
+      padding: 28px 32px 24px 32px;
+    }
+
+    .workbench-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-warm);
+      padding: 10px 16px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .workbench-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .wb-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .wb-pill,
+    .wb-btn,
+    .copy-code-btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-warm);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .wb-pill.active {
+      background: #1e3a5f;
+      color: #ffffff;
+      border-color: #1e3a5f;
+    }
+
+    .wb-btn:hover,
+    .wb-pill:hover,
+    .copy-code-btn:hover {
+      border-color: var(--brand-navy);
+    }
+
+    .wb-select,
+    .wb-search {
+      font-family: inherit;
+      font-size: 13px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-warm);
+      background: var(--bg-surface);
+      color: var(--text-main);
+    }
+
+    .wb-progress {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--brand-navy);
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-warm);
+    }
+
+    .wb-status {
+      font-size: 12px;
+      color: var(--brand-green);
+      min-height: 16px;
+    }
+
+    .remediation-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .finding-item.is-resolved,
+    .action-check-item.is-resolved {
+      opacity: 0.62;
+    }
+
+    .finding-item.is-resolved h4,
+    .action-check-item.is-resolved .action-text {
+      text-decoration: line-through;
+    }
+
+    .wb-hidden {
+      display: none !important;
+    }
+
+    .screenshot-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 14px 0;
+    }
+
+    .screenshot-cell {
+      display: block;
+      width: auto;
+      padding: 0;
+    }
+
+    .screenshot-cell-empty {
+      display: none;
+    }
+
+    @media (max-width: 680px) {
+      .screenshot-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  }
+
+</style>
+</head>
+<body>
+<header class="workbench-toolbar no-print" role="region" aria-label="Report Workbench Controls" data-domain="bolfellowship-org" data-storage-key="claude-seo:bolfellowship-org:2026-12-02:bcb4ebfae9">
+  <div class="workbench-inner">
+    <div class="wb-group" role="group" aria-label="Filter findings by severity" data-wb-findings-only>
+      <button type="button" class="wb-pill active" data-filter-severity="all">All <span class="pill-count" data-count-for="all">0</span></button>
+      <button type="button" class="wb-pill" data-filter-severity="critical">Critical <span class="pill-count" data-count-for="critical">0</span></button>
+      <button type="button" class="wb-pill" data-filter-severity="high">High <span class="pill-count" data-count-for="high">0</span></button>
+      <button type="button" class="wb-pill" data-filter-severity="medium">Medium <span class="pill-count" data-count-for="medium">0</span></button>
+      <button type="button" class="wb-pill" data-filter-severity="low">Low <span class="pill-count" data-count-for="low">0</span></button>
+    </div>
+    <div class="wb-group" data-wb-findings-only>
+      <select class="wb-select" data-filter-category aria-label="Filter by category"><option value="all">All Categories</option><option value="technical-seo">Technical SEO</option><option value="content-quality">Content Quality</option><option value="on-page-seo">On-Page SEO</option><option value="schema-structured-data">Schema / Structured Data</option><option value="performance-cwv">Performance (CWV)</option><option value="ai-search-readiness">AI Search Readiness</option><option value="images">Images</option></select>
+      <input type="search" class="wb-search" data-filter-search placeholder="Search findings..." aria-label="Search findings">
+    </div>
+    <div class="wb-group">
+      <span class="wb-progress" data-wb-progress data-wb-checks-only aria-live="polite">0 of 0 fixes checked</span>
+      <button type="button" class="wb-btn" data-action="copy-remaining" data-wb-checks-only>Copy Remaining as Markdown</button>
+      <button type="button" class="wb-btn" data-action="toggle-theme">Dark / Light</button>
+      <button type="button" class="wb-btn" data-action="print-pdf">Print / Save PDF</button>
+      <span class="wb-status" data-wb-status role="status" aria-live="polite"></span>
+    </div>
+  </div>
+</header>
+<main class="report-shell">
+
+<!-- ======================================================= TITLE PAGE === -->
+<div class="title-page">
+  <div class="cover-gold-rule"></div>
+  <div class="cover-inner">
+    <div class="cover-meta-row">
+      <div class="cover-meta-left"><span class="badge">Full SEO &amp; AI Search Audit</span></div>
+      <div class="cover-meta-right">Audited December 02, 2026 | Recheck: January 01, 2027</div>
+    </div>
+    <h1>bolfellowship.org</h1>
+    <div class="subtitle">Comprehensive SEO Audit &amp; Remediation Plan</div>
+    <div class="prepared-by">Prepared for <strong>Bread of Life Fellowship</strong> | Prepared by <strong>Claude SEO</strong></div>
+    <div class="cover-url-row"><div class="url">https://bolfellowship.org/</div> <span class="cover-type-tag">Local church (Reformed Baptist) with a large sermon library (publisher)</span></div>
+    <div class="cover-hero">
+      <div class="cover-hero-left">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" style="width: 42mm; height: 42mm; display: block; margin: 0 auto;" role="img" aria-label="SEO Health Score: 55/100">
+    <circle cx="90" cy="90" r="72" fill="none" stroke="#e2e8f0" stroke-width="14" />
+    <circle cx="90" cy="90" r="72" fill="none" stroke="#d4740e" stroke-width="14" stroke-linecap="round" stroke-dasharray="452.39" stroke-dashoffset="203.58" transform="rotate(-90 90 90)" />
+    <text x="90" y="95" font-size="36" font-weight="bold" text-anchor="middle" fill="#1a1a2e">55</text>
+    <text x="90" y="117" font-size="13" text-anchor="middle" fill="#6b7280">/100</text>
+  </svg>
+  <div class="cover-ring-label">SEO Health Score</div>
+  <div class="cover-status-pill" style="background: #fdf8ef; color: #d4740e; border: 1px solid #d4740e;">Needs Optimization</div>
+      </div>
+      <div class="cover-hero-right">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 225" style="width: 100%; max-width: 112mm; max-height: 58mm; height: auto; display: block; margin: 0 auto;" role="img" aria-label="Category Score Radar Chart">
+    <polygon points="210.0,96.0 222.5,102.0 225.6,115.6 216.9,126.4 203.1,126.4 194.4,115.6 197.5,102.0" fill="none" stroke="#e2e8f0" stroke-width="1" />
+    <text x="216.9" y="100.1" font-size="7" text-anchor="middle" fill="#94a3b8">25</text>
+    <polygon points="210.0,80.0 235.0,92.0 241.2,119.1 223.9,140.8 196.1,140.8 178.8,119.1 185.0,92.0" fill="none" stroke="#e2e8f0" stroke-width="1" />
+    <text x="223.9" y="85.7" font-size="7" text-anchor="middle" fill="#94a3b8">50</text>
+    <polygon points="210.0,64.0 247.5,82.1 256.8,122.7 230.8,155.2 189.2,155.2 163.2,122.7 172.5,82.1" fill="none" stroke="#e2e8f0" stroke-width="1" />
+    <text x="230.8" y="71.3" font-size="7" text-anchor="middle" fill="#94a3b8">75</text>
+    <polygon points="210.0,48.0 260.0,72.1 272.4,126.2 237.8,169.7 182.2,169.7 147.6,126.2 160.0,72.1" fill="none" stroke="#cbd5e1" stroke-width="1" />
+    <text x="237.8" y="56.8" font-size="7" text-anchor="middle" fill="#94a3b8">100</text>
+    <line x1="210.0" y1="112.0" x2="210.0" y2="48.0" stroke="#e2e8f0" stroke-width="1" />
+    <line x1="210.0" y1="112.0" x2="260.0" y2="72.1" stroke="#e2e8f0" stroke-width="1" />
+    <line x1="210.0" y1="112.0" x2="272.4" y2="126.2" stroke="#e2e8f0" stroke-width="1" />
+    <line x1="210.0" y1="112.0" x2="237.8" y2="169.7" stroke="#e2e8f0" stroke-width="1" />
+    <line x1="210.0" y1="112.0" x2="182.2" y2="169.7" stroke="#e2e8f0" stroke-width="1" />
+    <line x1="210.0" y1="112.0" x2="147.6" y2="126.2" stroke="#e2e8f0" stroke-width="1" />
+    <line x1="210.0" y1="112.0" x2="160.0" y2="72.1" stroke="#e2e8f0" stroke-width="1" />
+    <polygon points="210.0,72.3 239.0,88.9 247.4,120.5 212.8,117.8 190.6,152.4 181.9,118.4 177.5,86.1" fill="#1e3a5f" fill-opacity="0.18" stroke="#1e3a5f" stroke-width="2.2" />
+    <circle cx="210.0" cy="72.3" r="4" fill="#d4740e" stroke="#ffffff" stroke-width="1.5" />
+    <circle cx="239.0" cy="88.9" r="4" fill="#d4740e" stroke="#ffffff" stroke-width="1.5" />
+    <circle cx="247.4" cy="120.5" r="4" fill="#d4740e" stroke="#ffffff" stroke-width="1.5" />
+    <circle cx="212.8" cy="117.8" r="4" fill="#c53030" stroke="#ffffff" stroke-width="1.5" />
+    <circle cx="190.6" cy="152.4" r="4" fill="#d4740e" stroke="#ffffff" stroke-width="1.5" />
+    <circle cx="181.9" cy="118.4" r="4" fill="#c53030" stroke="#ffffff" stroke-width="1.5" />
+    <circle cx="177.5" cy="86.1" r="4" fill="#d4740e" stroke="#ffffff" stroke-width="1.5" />
+    <text x="210.0" y="28.0" font-size="9.5" text-anchor="middle" fill="#1e293b">Technical <tspan font-weight="bold" fill="#d4740e">(62)</tspan></text>
+    <text x="274.5" y="65.1" font-size="9.5" text-anchor="start" fill="#1e293b">Content <tspan font-weight="bold" fill="#d4740e">(58)</tspan></text>
+    <text x="290.0" y="132.8" font-size="9.5" text-anchor="start" fill="#1e293b">On-Page <tspan font-weight="bold" fill="#d4740e">(60)</tspan></text>
+    <text x="246.7" y="187.1" font-size="9.5" text-anchor="start" fill="#1e293b">Schema <tspan font-weight="bold" fill="#c53030">(10)</tspan></text>
+    <text x="173.3" y="187.1" font-size="9.5" text-anchor="end" fill="#1e293b">CWV <tspan font-weight="bold" fill="#d4740e">(70)</tspan></text>
+    <text x="130.0" y="132.8" font-size="9.5" text-anchor="end" fill="#1e293b">AI Search <tspan font-weight="bold" fill="#c53030">(45)</tspan></text>
+    <text x="145.5" y="65.1" font-size="9.5" text-anchor="end" fill="#1e293b">Images <tspan font-weight="bold" fill="#d4740e">(65)</tspan></text>
+  </svg>
+      </div>
+    </div>
+  <div class="cover-kpi-strip">
+    <div class="cover-kpi-cell"><div class="cover-kpi-card"><div class="cover-kpi-val" style="color: #1e3a5f;">66</div><div class="cover-kpi-lbl">Pages Crawled</div></div></div>
+    <div class="cover-kpi-cell"><div class="cover-kpi-card"><div class="cover-kpi-val" style="color: #d4740e;">0C / 4H</div><div class="cover-kpi-lbl">High / Critical</div></div></div>
+    <div class="cover-kpi-cell"><div class="cover-kpi-card"><div class="cover-kpi-val" style="color: #1e3a5f;">17</div><div class="cover-kpi-lbl">Keyword Targets</div></div></div>
+    <div class="cover-kpi-cell"><div class="cover-kpi-card"><div class="cover-kpi-val" style="color: #2d6a4f;">5</div><div class="cover-kpi-lbl">Fix Kit Files</div></div></div>
+  </div>
+  <div class="cover-takeaway">
+    <div class="cover-takeaway-title">Executive Takeaway</div>
+    <ul class="cover-priority-list">
+      <li><span class="cover-priority-dot" style="background: #1e3a5f;"></span>www.bolfellowship.org returns Cloudflare error 1014</li>
+      <li><span class="cover-priority-dot" style="background: #1e3a5f;"></span>No structured data on any sampled page</li>
+      <li><span class="cover-priority-dot" style="background: #1e3a5f;"></span>Homepage has 77 words and doesn&#x27;t say who the church is</li>
+    </ul>
+  </div>
+    <div class="cover-footer">
+      <div class="cover-footer-left">Prepared by Claude SEO | bolfellowship.org | December 02, 2026 | Full Audit</div>
+      <div class="cover-footer-right"></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ======================================================= TABLE OF CONTENTS === -->
+<div class="toc-page">
+  <h2>Table of Contents</h2>
+  <ul class="toc-list">
+    <li class="toc-section"><a class="toc-link" href="#sec-1">1. Executive Summary</a></li>
+    <li class="toc-sub"><span>Key Metrics, Critical Issues &amp; Quick Wins</span></li>
+    <li class="toc-section"><a class="toc-link" href="#sec-2">2. Audit Categories</a></li>
+    <li class="toc-sub"><span>What Works</span></li>
+    <li class="toc-sub"><span>Findings by Severity</span></li>
+    <li class="toc-section"><a class="toc-link" href="#sec-3">3. Keyword Opportunities</a></li>
+    <li class="toc-sub"><span>Clustered Keyword Priorities</span></li>
+    <li class="toc-section"><a class="toc-link" href="#sec-4">4. People Also Ask &amp; Question Queries</a></li>
+    <li class="toc-sub"><span>Question Coverage Matrix</span></li>
+    <li class="toc-section"><a class="toc-link" href="#sec-5">5. Competitive Snapshot &amp; Content Gaps</a></li>
+    <li class="toc-sub"><span>Competitor Comparison Snapshot</span></li>
+    <li class="toc-sub"><span>Content Gap Matrix</span></li>
+    <li class="toc-section"><a class="toc-link" href="#sec-6">6. AI Search, Visibility &amp; Entity Integrity</a></li>
+    <li class="toc-sub"><span>AI Search &amp; Agentic Readiness</span></li>
+    <li class="toc-sub"><span>Search &amp; Entity Grounding Check (WebSearch Proxy)</span></li>
+    <li class="toc-sub"><span>Off-Site Entity &amp; Fact Consistency</span></li>
+    <li class="toc-section"><a class="toc-link" href="#sec-7">7. Supplementary Findings</a></li>
+    <li class="toc-sub"><span>Backlinks &amp; Authority</span></li>
+    <li class="toc-sub"><span>Visual Mobile</span></li>
+    <li class="toc-section"><a class="toc-link" href="#sec-8">8. Ready-to-Paste Fix Kit</a></li>
+    <li class="toc-sub"><span>Implementation Snippets</span></li>
+    <li class="toc-section"><a class="toc-link" href="#sec-9">9. Action Plan</a></li>
+    <li class="toc-sub"><span>Phased Roadmap</span></li>
+    <li class="toc-section"><a class="toc-link" href="#sec-10">10. 30-Day Recheck Schedule</a></li>
+    <li class="toc-sub"><span>Verification Milestones</span></li>
+    <li class="toc-section"><a class="toc-link" href="#sec-11">11. Scope, Sources &amp; Data Limitations</a></li>
+  </ul>
+</div>
+
+
+<!-- ======================================================= 1. EXECUTIVE SUMMARY === -->
+<div class="section" id="sec-1">
+  <div class="section-header">
+    <div class="section-header-row">
+      <div class="section-header-title"><h2>1. Executive Summary</h2></div>
+    </div>
+  </div>
+
+  <p>This report presents a comprehensive SEO audit of <strong>bolfellowship.org</strong> for a <strong>Local church (Reformed Baptist) with a large sermon library (publisher)</strong> site, generated on December 02, 2026. Findings combine technical, content, schema, performance, visual, and search-readiness evidence as available.</p>
+
+  <div class="two-col">
+    <div class="col">
+      <div class="metric-card">
+        <div class="value" style="color: #d4740e;">55/100</div>
+        <div class="label">SEO Health Score</div>
+      </div>
+
+    </div>
+  </div>
+
+  <h3>1.1 Category Score Breakdown</h3>
+<div class="svg-chart-wrap">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 218" width="100%" role="img" aria-label="Category Score Breakdown">
+    <text x="12" y="13" font-size="11" font-weight="bold" fill="#1e3a5f">Category</text>
+    <text x="220" y="13" font-size="11" font-weight="bold" fill="#1e3a5f">Score (0-100)</text>
+    <text x="602" y="13" font-size="11" font-weight="bold" fill="#1e3a5f">Result</text>
+    <line x1="516.0" y1="18" x2="516.0" y2="200" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3" />
+    <text x="516.0" y="214" font-size="9" text-anchor="middle" fill="#6b7280">Target (80)</text>
+    <text x="12" y="32" font-size="10.5" fill="#1e293b">Technical SEO (22%)</text>
+    <rect x="220" y="22" width="370" height="13" rx="3.5" fill="#e2e8f0" />
+    <rect x="220" y="22" width="229.4" height="13" rx="3.5" fill="#d4740e" />
+    <text x="602" y="32" font-size="10.5" font-weight="bold" fill="#d4740e">62/100</text>
+    <text x="12" y="58" font-size="10.5" fill="#1e293b">Content Quality (23%)</text>
+    <rect x="220" y="48" width="370" height="13" rx="3.5" fill="#e2e8f0" />
+    <rect x="220" y="48" width="214.6" height="13" rx="3.5" fill="#d4740e" />
+    <text x="602" y="58" font-size="10.5" font-weight="bold" fill="#d4740e">58/100</text>
+    <text x="12" y="84" font-size="10.5" fill="#1e293b">On-Page SEO (20%)</text>
+    <rect x="220" y="74" width="370" height="13" rx="3.5" fill="#e2e8f0" />
+    <rect x="220" y="74" width="222.0" height="13" rx="3.5" fill="#d4740e" />
+    <text x="602" y="84" font-size="10.5" font-weight="bold" fill="#d4740e">60/100</text>
+    <text x="12" y="110" font-size="10.5" fill="#1e293b">Schema / Structured Data (10%)</text>
+    <rect x="220" y="100" width="370" height="13" rx="3.5" fill="#e2e8f0" />
+    <rect x="220" y="100" width="37.0" height="13" rx="3.5" fill="#c53030" />
+    <text x="602" y="110" font-size="10.5" font-weight="bold" fill="#c53030">10/100</text>
+    <text x="12" y="136" font-size="10.5" fill="#1e293b">Performance (CWV) (10%)</text>
+    <rect x="220" y="126" width="370" height="13" rx="3.5" fill="#e2e8f0" />
+    <rect x="220" y="126" width="259.0" height="13" rx="3.5" fill="#d4740e" />
+    <text x="602" y="136" font-size="10.5" font-weight="bold" fill="#d4740e">70/100</text>
+    <text x="12" y="162" font-size="10.5" fill="#1e293b">AI Search Readiness (10%)</text>
+    <rect x="220" y="152" width="370" height="13" rx="3.5" fill="#e2e8f0" />
+    <rect x="220" y="152" width="166.5" height="13" rx="3.5" fill="#c53030" />
+    <text x="602" y="162" font-size="10.5" font-weight="bold" fill="#c53030">45/100</text>
+    <text x="12" y="188" font-size="10.5" fill="#1e293b">Images (5%)</text>
+    <rect x="220" y="178" width="370" height="13" rx="3.5" fill="#e2e8f0" />
+    <rect x="220" y="178" width="240.5" height="13" rx="3.5" fill="#d4740e" />
+    <text x="602" y="188" font-size="10.5" font-weight="bold" fill="#d4740e">65/100</text>
+  </svg>
+  <div class="chart-caption">Category Score Breakdown (inline vector chart; dashed line marks the 80/100 target).</div>
+</div>
+  <table class="compact-table">
+    <thead>
+      <tr><th>Category</th><th class="num">Score</th><th class="num">Weight</th><th class="num">Weighted Pts</th><th>Status</th><th class="num">Findings</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Technical SEO</td><td class="num status-warn">62/100</td><td class="num">22%</td><td class="num">13.6</td><td class="status-warn">Needs Work</td><td class="num">6</td></tr>
+      <tr><td>Content Quality</td><td class="num status-warn">58/100</td><td class="num">23%</td><td class="num">13.3</td><td class="status-warn">Needs Work</td><td class="num">4</td></tr>
+      <tr><td>On-Page SEO</td><td class="num status-warn">60/100</td><td class="num">20%</td><td class="num">12.0</td><td class="status-warn">Needs Work</td><td class="num">4</td></tr>
+      <tr><td>Schema / Structured Data</td><td class="num status-fail">10/100</td><td class="num">10%</td><td class="num">1.0</td><td class="status-fail">Poor</td><td class="num">1</td></tr>
+      <tr><td>Performance (CWV)</td><td class="num status-warn">70/100</td><td class="num">10%</td><td class="num">7.0</td><td class="status-warn">Needs Work</td><td class="num">2</td></tr>
+      <tr><td>AI Search Readiness</td><td class="num status-fail">45/100</td><td class="num">10%</td><td class="num">4.5</td><td class="status-fail">Poor</td><td class="num">2</td></tr>
+      <tr><td>Images</td><td class="num status-warn">65/100</td><td class="num">5%</td><td class="num">3.2</td><td class="status-warn">Needs Work</td><td class="num">1</td></tr>
+      <tr><td><strong>Weighted Overall</strong></td><td class="num status-warn"><strong>55/100</strong></td><td class="num"><strong>100%</strong></td><td class="num"><strong>54.7</strong></td><td class="status-warn"><strong>Summary</strong></td><td class="num"><strong>20</strong></td></tr>
+    </tbody>
+  </table>
+
+  <h3>1.2 Effort vs. Impact Prioritization Quadrant</h3>
+<div class="svg-chart-wrap">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 336" width="100%" role="img" aria-label="Effort vs. Impact Prioritization Quadrant">
+    <rect x="66.0" y="26.0" width="294.0" height="130.0" fill="#f0fdf4" />
+    <rect x="360.0" y="26.0" width="294.0" height="130.0" fill="#fdf8ef" />
+    <rect x="66.0" y="156.0" width="294.0" height="130.0" fill="#f0f4f8" />
+    <rect x="360.0" y="156.0" width="294.0" height="130.0" fill="#f8fafc" />
+    <rect x="66.0" y="26.0" width="588.0" height="260.0" fill="none" stroke="#cbd5e1" stroke-width="1.2" />
+    <line x1="360.0" y1="26.0" x2="360.0" y2="286.0" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3" />
+    <line x1="66.0" y1="156.0" x2="654.0" y2="156.0" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3" />
+    <text x="76.0" y="42.0" font-size="11" font-weight="bold" fill="#2d6a4f">Quick Wins</text>
+    <text x="76.0" y="54.0" font-size="8.5" fill="#4a5568">High Impact / Low Effort</text>
+    <text x="370.0" y="42.0" font-size="11" font-weight="bold" fill="#b8860b">Strategic Bets</text>
+    <text x="370.0" y="54.0" font-size="8.5" fill="#4a5568">High Impact / High Effort</text>
+    <text x="76.0" y="172.0" font-size="11" font-weight="bold" fill="#1e3a5f">Fill-Ins</text>
+    <text x="76.0" y="184.0" font-size="8.5" fill="#4a5568">Low Impact / Low Effort</text>
+    <text x="370.0" y="172.0" font-size="11" font-weight="bold" fill="#6b7280">Low Priority</text>
+    <text x="370.0" y="184.0" font-size="8.5" fill="#6b7280">Low Impact / High Effort</text>
+    <text x="66.0" y="304.0" font-size="9.5" fill="#4a5568">Low Effort</text>
+    <text x="360.0" y="320.0" font-size="11" font-weight="bold" text-anchor="middle" fill="#1e3a5f">Implementation Effort</text>
+    <text x="654.0" y="304.0" font-size="9.5" text-anchor="end" fill="#4a5568">High Effort</text>
+    <text x="18" y="156.0" font-size="11" font-weight="bold" text-anchor="middle" fill="#1e3a5f" transform="rotate(-90 18 156.0)">Expected Impact</text>
+    <text x="58.0" y="38.0" font-size="9" text-anchor="end" fill="#4a5568">High</text>
+    <text x="58.0" y="282.0" font-size="9" text-anchor="end" fill="#4a5568">Low</text>
+    <circle cx="207.1" cy="93.6" r="11" fill="#d4740e" stroke="#ffffff" stroke-width="1.5" />
+    <text x="207.1" y="97.6" font-size="10" font-weight="bold" text-anchor="middle" fill="#111827">1</text>
+    <circle cx="231.1" cy="93.6" r="11" fill="#d4740e" stroke="#ffffff" stroke-width="1.5" />
+    <text x="231.1" y="97.6" font-size="10" font-weight="bold" text-anchor="middle" fill="#111827">2</text>
+    <circle cx="183.1" cy="93.6" r="11" fill="#d4740e" stroke="#ffffff" stroke-width="1.5" />
+    <text x="183.1" y="97.6" font-size="10" font-weight="bold" text-anchor="middle" fill="#111827">3</text>
+    <circle cx="430.6" cy="93.6" r="11" fill="#d4740e" stroke="#ffffff" stroke-width="1.5" />
+    <text x="430.6" y="97.6" font-size="10" font-weight="bold" text-anchor="middle" fill="#111827">4</text>
+    <circle cx="466.3" cy="109.2" r="11" fill="#1e3a5f" stroke="#ffffff" stroke-width="1.5" />
+    <text x="466.3" y="113.2" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">5</text>
+    <circle cx="442.3" cy="133.2" r="11" fill="#1e3a5f" stroke="#ffffff" stroke-width="1.5" />
+    <text x="442.3" y="137.2" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">6</text>
+    <circle cx="207.1" cy="200.0" r="11" fill="#1e3a5f" stroke="#ffffff" stroke-width="1.5" />
+    <text x="207.1" y="204.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">7</text>
+    <circle cx="231.1" cy="200.0" r="11" fill="#1e3a5f" stroke="#ffffff" stroke-width="1.5" />
+    <text x="231.1" y="204.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">8</text>
+    <circle cx="430.6" cy="200.0" r="11" fill="#1e3a5f" stroke="#ffffff" stroke-width="1.5" />
+    <text x="430.6" y="204.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">9</text>
+    <circle cx="524.6" cy="200.0" r="11" fill="#1e3a5f" stroke="#ffffff" stroke-width="1.5" />
+    <text x="524.6" y="204.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">10</text>
+  </svg>
+  <ol class="quadrant-legend">
+    <li><span class="quadrant-num" style="background: #d4740e; color: #111827;">1</span>Homepage is thin and doesn&#x27;t say who the church is (High)<span class="quadrant-tag">Quick Wins</span></li>
+    <li><span class="quadrant-num" style="background: #d4740e; color: #111827;">2</span>No structured data anywhere (High)<span class="quadrant-tag">Quick Wins</span></li>
+    <li><span class="quadrant-num" style="background: #d4740e; color: #111827;">3</span>www.bolfellowship.org is broken (Cloudflare error 1014) (High)<span class="quadrant-tag">Quick Wins</span></li>
+    <li><span class="quadrant-num" style="background: #d4740e; color: #111827;">4</span>Search engines prefer SermonAudio over the church&#x27;s own site (High)<span class="quadrant-tag">Strategic Bets</span></li>
+    <li><span class="quadrant-num" style="background: #1e3a5f; color: #ffffff;">5</span>20 missing meta descriptions + taxonomy template<span class="quadrant-tag">Strategic Bets</span></li>
+    <li><span class="quadrant-num" style="background: #1e3a5f; color: #ffffff;">6</span>Claim/verify GBP<span class="quadrant-tag">Strategic Bets</span></li>
+    <li><span class="quadrant-num" style="background: #1e3a5f; color: #ffffff;">7</span>30% of sampled pages have no meta description (Medium)<span class="quadrant-tag">Fill-Ins</span></li>
+    <li><span class="quadrant-num" style="background: #1e3a5f; color: #ffffff;">8</span>Church plant page is out of date (Medium)<span class="quadrant-tag">Fill-Ins</span></li>
+    <li><span class="quadrant-num" style="background: #1e3a5f; color: #ffffff;">9</span>Index bloat from thin taxonomy archives (Medium)<span class="quadrant-tag">Low Priority</span></li>
+    <li><span class="quadrant-num" style="background: #1e3a5f; color: #ffffff;">10</span>Over half the sampled pages are thin (Medium)<span class="quadrant-tag">Low Priority</span></li>
+  </ol>
+  <div class="chart-caption">Effort vs. Impact Prioritization Quadrant (numbered markers correspond to the legend above).</div>
+</div>
+
+  <div class="highlight">
+    <strong>Key Findings &amp; Priority Issues:</strong>
+    <ol>
+      <li>www.bolfellowship.org returns Cloudflare error 1014</li>
+      <li>No structured data on any sampled page</li>
+      <li>Homepage has 77 words and doesn&#x27;t say who the church is</li>
+      <li>SermonAudio outranks the site for the church&#x27;s own name</li>
+      <li>782 thin taxonomy archives plus leftover &#x27;-copy&#x27; pages are indexable</li>
+    </ol>
+  </div>
+
+  <div class="success-box">
+    <strong>Quick Wins:</strong>
+    <ol>
+      <li>Fix the www DNS/redirect</li>
+      <li>Paste Church JSON-LD into the site header</li>
+      <li>Add a homepage intro paragraph and a single H1</li>
+      <li>Fill the 20 missing meta descriptions</li>
+      <li>Unpublish &#x27;-copy&#x27; and stale conference pages</li>
+    </ol>
+  </div>
+
+</div>
+
+<!-- ======================================================= 2. AUDIT CATEGORIES === -->
+<div class="section" id="sec-2">
+  <div class="section-header">
+    <div class="section-header-row">
+      <div class="section-header-title"><h2>2. Audit Categories</h2></div>
+    </div>
+  </div>
+
+<div class="svg-chart-wrap">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 88" width="100%" role="img" aria-label="Findings Severity Distribution">
+    <text x="12" y="16" font-size="11" font-weight="bold" fill="#1e3a5f">Findings Severity Distribution</text>
+    <text x="668" y="16" font-size="10" font-weight="bold" text-anchor="end" fill="#4a5568">Total: 20</text>
+    <rect x="12.0" y="26.0" width="656.0" height="24.0" rx="5" fill="#e2e8f0" />
+    <rect x="12.0" y="26.0" width="131.2" height="24.0" rx="2" fill="#d4740e" />
+    <text x="77.6" y="41.5" font-size="10" font-weight="bold" text-anchor="middle" fill="#111827">4</text>
+    <rect x="143.2" y="26.0" width="262.4" height="24.0" rx="2" fill="#1e3a5f" />
+    <text x="274.4" y="41.5" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">8</text>
+    <rect x="405.6" y="26.0" width="229.6" height="24.0" rx="2" fill="#2d6a4f" />
+    <text x="520.4" y="41.5" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">7</text>
+    <rect x="635.2" y="26.0" width="32.8" height="24.0" rx="2" fill="#94a3b8" />
+    <rect x="12.0" y="64" width="9" height="9" rx="2" fill="#c53030" />
+    <text x="25.0" y="72" font-size="9.5" fill="#334155">Critical: <tspan font-weight="bold" fill="#0f172a">0</tspan></text>
+    <rect x="121.3" y="64" width="9" height="9" rx="2" fill="#d4740e" />
+    <text x="134.3" y="72" font-size="9.5" fill="#334155">High: <tspan font-weight="bold" fill="#0f172a">4</tspan></text>
+    <rect x="230.7" y="64" width="9" height="9" rx="2" fill="#1e3a5f" />
+    <text x="243.7" y="72" font-size="9.5" fill="#334155">Medium: <tspan font-weight="bold" fill="#0f172a">8</tspan></text>
+    <rect x="340.0" y="64" width="9" height="9" rx="2" fill="#2d6a4f" />
+    <text x="353.0" y="72" font-size="9.5" fill="#334155">Low: <tspan font-weight="bold" fill="#0f172a">7</tspan></text>
+    <rect x="449.3" y="64" width="9" height="9" rx="2" fill="#94a3b8" />
+    <text x="462.3" y="72" font-size="9.5" fill="#334155">Info: <tspan font-weight="bold" fill="#0f172a">1</tspan></text>
+    <rect x="558.7" y="64" width="9" height="9" rx="2" fill="#1a1a2e" />
+    <text x="571.7" y="72" font-size="9.5" fill="#334155">Total: <tspan font-weight="bold" fill="#0f172a">20</tspan></text>
+  </svg>
+  <div class="chart-caption">Findings Severity Distribution across all audited categories.</div>
+</div>
+
+  <div class="category-block" data-category="technical-seo">
+  <h3>2.1 Technical SEO</h3>
+  <p><strong>Score:</strong> <span class="status-warn">62/100</span></p>
+  <h4>What Works</h4>
+  <ul>
+    <li>HTTPS apex responds 200 via Cloudflare + WP Engine</li>
+    <li>XML sitemap index declared in robots.txt (9 child sitemaps, 3,007 URLs)</li>
+    <li>All 66 sampled pages return 200 with self-referencing canonicals</li>
+    <li>No noindex on any sampled page; real 404 returned for missing URLs</li>
+    <li>Trailing-slash variants 301 to canonical</li>
+  </ul>
+  <h4>Findings</h4>
+  <div class="action-item high finding-item" data-severity="high" data-category="technical-seo">
+    <h4>www.bolfellowship.org is broken (Cloudflare error 1014) <span class="status-fail">High</span> <span class="effort">Effort: Low</span></h4>
+    <p>https://www.bolfellowship.org/ returns HTTP 403 with body &#x27;error code: 1014&#x27; (CNAME Cross-User Banned). Anyone typing www, and any backlink using www, gets an error page instead of the site.</p>
+    <p><strong>Recommendation:</strong> In Cloudflare DNS, point www at the WP Engine origin like the apex, then add a 301 redirect from www to https://bolfellowship.org/.</p>
+    <label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="finding-technical-seo-1-www-bolfellowship-org-is" data-title="www.bolfellowship.org is broken (Cloudflare error 1014)" data-severity="High" data-category-label="Technical SEO"> <span>Mark resolved</span></label>
+  </div>
+  <div class="action-item medium finding-item" data-severity="medium" data-category="technical-seo">
+    <h4>Index bloat from thin taxonomy archives <span class="status-warn">Medium</span> <span class="effort">Effort: Medium</span></h4>
+    <p>The sitemap lists 562 scripture, 137 series, 69 speaker and 14 category archive URLs (782 of 3,007). Sampled archives have no meta description, 93-186 words, and 8-12 H1s each (e.g. /scripture/genesis/1/, /topics/uncategorized/).</p>
+    <p><strong>Recommendation:</strong> Remove the scripture taxonomy from the sitemap and set it to noindex,follow (keep series and speakers, but give them intro text and descriptions). Delete or noindex /topics/uncategorized/.</p>
+    <label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="finding-technical-seo-2-index-bloat-from-thin-ta" data-title="Index bloat from thin taxonomy archives" data-severity="Medium" data-category-label="Technical SEO"> <span>Mark resolved</span></label>
+  </div>
+  <div class="action-item medium finding-item" data-severity="medium" data-category="technical-seo">
+    <h4>Leftover duplicate and legacy pages are indexable <span class="status-warn">Medium</span> <span class="effort">Effort: Low</span></h4>
+    <p>These pages are in the page sitemap: /mens-conference-copy/, /mens-conference-2023-copy/, /constitution-copy-copy-copy/ (old constitution, 9,615 words), /2024-service-ministries/ (5 words), /mens-conference-2023/ (4 words), /mens-conference-2024/ (6 words).</p>
+    <p><strong>Recommendation:</strong> Unpublish the &#x27;-copy&#x27; pages. 301 old conference pages to the current one, or set them to noindex. Keep one constitution URL with a clean slug like /constitution/.</p>
+    <label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="finding-technical-seo-3-leftover-duplicate-and-l" data-title="Leftover duplicate and legacy pages are indexable" data-severity="Medium" data-category-label="Technical SEO"> <span>Mark resolved</span></label>
+  </div>
+  <div class="action-item low finding-item" data-severity="low" data-category="technical-seo">
+    <h4>Crawl-delay: 10 throttles Bing <span class="status-pass">Low</span> <span class="effort">Effort: Low</span></h4>
+    <p>robots.txt sets Crawl-delay: 10. Google ignores it, but Bing (which feeds Copilot and ChatGPT search) honours it, which caps a full refresh of the 3,007 sitemap URLs at about 8 hours.</p>
+    <p><strong>Recommendation:</strong> Remove Crawl-delay, or lower it to 1-2 if the host requires one. Collapse the dozens of redundant action~ Disallow lines into the wildcard rules.</p>
+    <label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="finding-technical-seo-4-crawl-delay-10-throttles" data-title="Crawl-delay: 10 throttles Bing" data-severity="Low" data-category-label="Technical SEO"> <span>Mark resolved</span></label>
+  </div>
+  <div class="action-item low finding-item" data-severity="low" data-category="technical-seo">
+    <h4>No security headers on HTML responses <span class="status-pass">Low</span> <span class="effort">Effort: Low</span></h4>
+    <p>The homepage response has no Strict-Transport-Security, Content-Security-Policy, X-Content-Type-Options or Referrer-Policy header.</p>
+    <p><strong>Recommendation:</strong> Enable HSTS (Cloudflare SSL/TLS &gt; Edge Certificates) and add basic headers through Cloudflare Transform Rules.</p>
+    <label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="finding-technical-seo-5-no-security-headers-on-h" data-title="No security headers on HTML responses" data-severity="Low" data-category-label="Technical SEO"> <span>Mark resolved</span></label>
+  </div>
+  <div class="action-item low finding-item" data-severity="low" data-category="technical-seo">
+    <h4>WordPress user list is public via the REST API <span class="status-pass">Low</span> <span class="effort">Effort: Low</span></h4>
+    <p>/wp-json/wp/v2/users returns account names and slugs (e.g. &#x27;BOL Secretary&#x27;). This isn&#x27;t an SEO factor, but it helps brute-force login attempts.</p>
+    <p><strong>Recommendation:</strong> Restrict the users endpoint with a security plugin or a WP Engine setting.</p>
+    <label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="finding-technical-seo-6-wordpress-user-list-is-p" data-title="WordPress user list is public via the REST API" data-severity="Low" data-category-label="Technical SEO"> <span>Mark resolved</span></label>
+  </div>
+  <hr class="divider">
+  </div>
+  <div class="category-block" data-category="content-quality">
+  <h3>2.2 Content Quality</h3>
+  <p><strong>Score:</strong> <span class="status-warn">58/100</span></p>
+  <h4>What Works</h4>
+  <ul>
+    <li>Substantive pages: Statement of Faith (1,028 words), The Gospel (463), Bible study (421), BOLD Class (458)</li>
+    <li>Blog devotionals run about 485-657 words with Scripture references in titles</li>
+    <li>1,667 sermons published with audio, a strong topical-authority asset</li>
+    <li>Clear doctrinal identity on /who-we-are/ (Reformed Baptist)</li>
+  </ul>
+  <h4>Findings</h4>
+  <div class="action-item high finding-item" data-severity="high" data-category="content-quality">
+    <h4>Homepage is thin and doesn&#x27;t say who the church is <span class="status-fail">High</span> <span class="effort">Effort: Low</span></h4>
+    <p>The homepage has 77 words of body text. The H1s are a blog post title, &#x27;Our Lord&#x27;s Day sermon is online!&#x27; and &#x27;Worship Service&#x27;. &#x27;Bread of Life&#x27;, &#x27;church&#x27; and &#x27;Reformed Baptist&#x27; don&#x27;t appear in the body copy (title-relevance 0.2).</p>
+    <p><strong>Recommendation:</strong> Add an intro block of about 100-150 words (fixes/05-copy-and-offsite.md section 1) with a single H1 naming the church.</p>
+    <label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="finding-content-quality-1-homepage-is-thin-and-doe" data-title="Homepage is thin and doesn&#x27;t say who the church is" data-severity="High" data-category-label="Content Quality"> <span>Mark resolved</span></label>
+  </div>
+  <div class="action-item medium finding-item" data-severity="medium" data-category="content-quality">
+    <h4>Over half the sampled pages are thin <span class="status-warn">Medium</span> <span class="effort">Effort: High</span></h4>
+    <p>36 of 66 sampled pages have fewer than 200 words; the median is 182. Several sermon pages are 92-118 words of summary around a SermonAudio embed, and BOLD course pages are 27-32 words.</p>
+    <p><strong>Recommendation:</strong> For sermons, add the scripture passage, a 150-300-word summary and the series/speaker context. Long term, consider transcripts (SermonAudio can export them). For BOLD course pages, add a 2-3 sentence class summary.</p>
+    <label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="finding-content-quality-2-over-half-the-sampled-pa" data-title="Over half the sampled pages are thin" data-severity="Medium" data-category-label="Content Quality"> <span>Mark resolved</span></label>
+  </div>
+  <div class="action-item medium finding-item" data-severity="medium" data-category="content-quality">
+    <h4>Church plant page is out of date <span class="status-warn">Medium</span> <span class="effort">Effort: Low</span></h4>
+    <p>/kearny/ is titled &#x27;Church Plant&#x27;. It leads with &#x27;Risen Savior Church, North Arlington&#x27; but the body still says &#x27;Bread of Life Kearny ... almost 4 years into our church plant&#x27;. The &#x27;Christmas Hymn Sing – Kearny&#x27; event and Kearny prayer events keep the old name.</p>
+    <p><strong>Recommendation:</strong> Rewrite the page for Risen Savior Church (fixes/05 section 3) and update event names.</p>
+    <label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="finding-content-quality-3-church-plant-page-is-out" data-title="Church plant page is out of date" data-severity="Medium" data-category-label="Content Quality"> <span>Mark resolved</span></label>
+  </div>
+  <div class="action-item medium finding-item" data-severity="medium" data-category="content-quality">
+    <h4>Contact page has no crawlable content <span class="status-warn">Medium</span> <span class="effort">Effort: Low</span></h4>
+    <p>/contact-us/ has about 2 words of crawlable text in its main area. The form or widget isn&#x27;t readable.</p>
+    <p><strong>Recommendation:</strong> Add address, phone and service time as plain text (fixes/05 section 2).</p>
+    <label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="finding-content-quality-4-contact-page-has-no-craw" data-title="Contact page has no crawlable content" data-severity="Medium" data-category-label="Content Quality"> <span>Mark resolved</span></label>
+  </div>
+  <hr class="divider">
+  </div>
+  <div class="category-block" data-category="on-page-seo">
+  <h3>2.3 On-Page SEO</h3>
+  <p><strong>Score:</strong> <span class="status-warn">60/100</span></p>
+  <h4>What Works</h4>
+  <ul>
+    <li>Every sampled page has a unique title (0 duplicate titles)</li>
+    <li>Homepage title and description are well formed (43 and 155 characters)</li>
+    <li>Language (en-US), viewport, charset and Open Graph tags present</li>
+  </ul>
+  <h4>Findings</h4>
+  <div class="action-item medium finding-item" data-severity="medium" data-category="on-page-seo">
+    <h4>30% of sampled pages have no meta description <span class="status-warn">Medium</span> <span class="effort">Effort: Low</span></h4>
+    <p>20 of 66 sampled pages have no meta description, including all sampled series, scripture, speaker and topic archives and several event and course pages.</p>
+    <p><strong>Recommendation:</strong> Add descriptions through the SEO plugin. Set a template for taxonomy archives (fixes/04-titles-and-descriptions.csv).</p>
+    <label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="finding-on-page-seo-1-30-of-sampled-pages-have" data-title="30% of sampled pages have no meta description" data-severity="Medium" data-category-label="On-Page SEO"> <span>Mark resolved</span></label>
+  </div>
+  <div class="action-item low finding-item" data-severity="low" data-category="on-page-seo">
+    <h4>Multiple H1s on archives, posts and the homepage <span class="status-pass">Low</span> <span class="effort">Effort: Medium</span></h4>
+    <p>28 of 66 pages have more than one H1. Archives have 8-12 (one per sermon card) and the homepage has 3.</p>
+    <p><strong>Recommendation:</strong> Change the theme&#x27;s card titles from H1 to H2 or H3, keeping one H1 per page.</p>
+    <label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="finding-on-page-seo-2-multiple-h1s-on-archives" data-title="Multiple H1s on archives, posts and the homepage" data-severity="Low" data-category-label="On-Page SEO"> <span>Mark resolved</span></label>
+  </div>
+  <div class="action-item low finding-item" data-severity="low" data-category="on-page-seo">
+    <h4>Inconsistent title suffix and a few overlong titles <span class="status-pass">Low</span> <span class="effort">Effort: Low</span></h4>
+    <p>Titles end with either &#x27;| Bread of Life Fellowship Church&#x27; or &#x27;| BOLFC&#x27;. Three titles exceed 60 characters (max 82).</p>
+    <p><strong>Recommendation:</strong> Pick one suffix site-wide (&#x27;| Bread of Life Fellowship&#x27;) in the SEO plugin. Shorten long sermon titles.</p>
+    <label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="finding-on-page-seo-3-inconsistent-title-suffi" data-title="Inconsistent title suffix and a few overlong titles" data-severity="Low" data-category-label="On-Page SEO"> <span>Mark resolved</span></label>
+  </div>
+  <div class="action-item medium finding-item" data-severity="medium" data-category="on-page-seo">
+    <h4>Icon-only social links lack accessible names <span class="status-warn">Medium</span> <span class="effort">Effort: Low</span></h4>
+    <p>All 66 pages have 10 links with no text or label (Facebook, YouTube, SermonAudio and Twitter icons in the header and footer).</p>
+    <p><strong>Recommendation:</strong> Add aria-label (e.g. &#x27;Bread of Life Fellowship on YouTube&#x27;) to icon links.</p>
+    <label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="finding-on-page-seo-4-icon-only-social-links-l" data-title="Icon-only social links lack accessible names" data-severity="Medium" data-category-label="On-Page SEO"> <span>Mark resolved</span></label>
+  </div>
+  <hr class="divider">
+  </div>
+  <div class="category-block" data-category="schema-structured-data">
+  <h3>2.4 Schema / Structured Data</h3>
+  <p><strong>Score:</strong> <span class="status-fail">10/100</span></p>
+  <h4>What Works</h4>
+  <ul>
+    <li>Open Graph tags present for social sharing</li>
+  </ul>
+  <h4>Findings</h4>
+  <div class="action-item high finding-item" data-severity="high" data-category="schema-structured-data">
+    <h4>No structured data anywhere <span class="status-fail">High</span> <span class="effort">Effort: Low</span></h4>
+    <p>0 of 66 sampled pages contain JSON-LD, so there&#x27;s no Church/Organization entity, no WebSite, no BreadcrumbList, and nothing on sermons or events.</p>
+    <p><strong>Recommendation:</strong> Deploy fixes/01-organization-schema.jsonld (Church) site-wide. Add the sermon template (fixes/02). Add Event schema to the events plugin output.</p>
+    <label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="finding-schema-structured-data-1-no-structured-data-anywh" data-title="No structured data anywhere" data-severity="High" data-category-label="Schema / Structured Data"> <span>Mark resolved</span></label>
+  </div>
+  <hr class="divider">
+  </div>
+  <div class="category-block" data-category="performance-cwv">
+  <h3>2.5 Performance (CWV)</h3>
+  <p><strong>Score:</strong> <span class="status-warn">70/100</span></p>
+  <h4>What Works</h4>
+  <ul>
+    <li>Cloudflare CDN with WP Engine page cache (x-cache HIT); homepage TTFB about 0.2 s</li>
+    <li>Lightweight homepage DOM (291 nodes, 61 KB HTML)</li>
+  </ul>
+  <h4>Findings</h4>
+  <div class="action-item low finding-item" data-severity="low" data-category="performance-cwv">
+    <h4>Uncached pages are slow to first byte <span class="status-pass">Low</span> <span class="effort">Effort: Medium</span></h4>
+    <p>Sampled TTFB median 0.56 s, max 1.49 s. Archive and sermon pages appear to miss the cache.</p>
+    <p><strong>Recommendation:</strong> Turn on Cloudflare APO (Automatic Platform Optimization) for WordPress, or increase WP Engine cache TTL for sermon pages.</p>
+    <label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="finding-performance-cwv-1-uncached-pages-are-slow-" data-title="Uncached pages are slow to first byte" data-severity="Low" data-category-label="Performance (CWV)"> <span>Mark resolved</span></label>
+  </div>
+  <div class="action-item low finding-item" data-severity="low" data-category="performance-cwv">
+    <h4>Render-blocking third-party jQuery and 8 stylesheets <span class="status-pass">Low</span> <span class="effort">Effort: Medium</span></h4>
+    <p>The homepage loads jquery-3.3.1 from code.jquery.com plus theme scripts and 8 stylesheet links. No lab or field Core Web Vitals were measured in this audit.</p>
+    <p><strong>Recommendation:</strong> Measure in PageSpeed Insights first. Then self-host or defer jQuery and combine CSS.</p>
+    <label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="finding-performance-cwv-2-render-blocking-third-pa" data-title="Render-blocking third-party jQuery and 8 stylesheets" data-severity="Low" data-category-label="Performance (CWV)"> <span>Mark resolved</span></label>
+  </div>
+  <hr class="divider">
+  </div>
+  <div class="category-block" data-category="ai-search-readiness">
+  <h3>2.6 AI Search Readiness</h3>
+  <p><strong>Score:</strong> <span class="status-fail">45/100</span></p>
+  <h4>What Works</h4>
+  <ul>
+    <li>AI crawlers aren&#x27;t blocked (no GPTBot/ClaudeBot/Google-Extended rules)</li>
+    <li>Doctrinal pages are clearly written and quotable</li>
+  </ul>
+  <h4>Findings</h4>
+  <div class="action-item high finding-item" data-severity="high" data-category="ai-search-readiness">
+    <h4>Search engines prefer SermonAudio over the church&#x27;s own site <span class="status-fail">High</span> <span class="effort">Effort: Medium</span></h4>
+    <p>A web search for &#x27;Bread of Life Fellowship Wayne NJ&#x27; returned SermonAudio pages as the top results; bolfellowship.org wasn&#x27;t a top result. Directory results showed an old Yahoo email and a mix of Kearny and North Arlington locations.</p>
+    <p><strong>Recommendation:</strong> Add Church schema with sameAs (fixes/01), link SermonAudio back to the site, and correct directory listings (fixes/05 section 4).</p>
+    <label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="finding-ai-search-readiness-1-search-engines-prefer-se" data-title="Search engines prefer SermonAudio over the church&#x27;s own site" data-severity="High" data-category-label="AI Search Readiness"> <span>Mark resolved</span></label>
+  </div>
+  <div class="action-item low finding-item" data-severity="low" data-category="ai-search-readiness">
+    <h4>No llms.txt <span class="status-partial">Info</span> <span class="effort">Effort: Low</span></h4>
+    <p>/llms.txt returns 404. It&#x27;s optional and Google ignores it.</p>
+    <p><strong>Recommendation:</strong> Optional: add a short llms.txt that links Visit, Statement of Faith, Sermons and The Gospel.</p>
+    <label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="finding-ai-search-readiness-2-no-llms-txt" data-title="No llms.txt" data-severity="Info" data-category-label="AI Search Readiness"> <span>Mark resolved</span></label>
+  </div>
+  <hr class="divider">
+  </div>
+  <div class="category-block" data-category="images">
+  <h3>2.7 Images</h3>
+  <p><strong>Score:</strong> <span class="status-warn">65/100</span></p>
+  <h4>What Works</h4>
+  <ul>
+    <li>Only 1 of 130 sampled images is missing alt text</li>
+    <li>Images served from a dedicated media subdomain</li>
+  </ul>
+  <h4>Findings</h4>
+  <div class="action-item medium finding-item" data-severity="medium" data-category="images">
+    <h4>Images lack width/height attributes <span class="status-warn">Medium</span> <span class="effort">Effort: Low</span></h4>
+    <p>92 of 130 sampled images (all 7 on the homepage) have no width/height attributes, which risks layout shift (CLS).</p>
+    <p><strong>Recommendation:</strong> Make the theme output width/height (WordPress does this for images inserted through the editor; the theme&#x27;s hard-coded images need it added).</p>
+    <label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="finding-images-1-images-lack-width-height" data-title="Images lack width/height attributes" data-severity="Medium" data-category-label="Images"> <span>Mark resolved</span></label>
+  </div>
+  <hr class="divider">
+  </div>
+  <p class="wb-empty-state wb-hidden no-print" data-wb-empty role="status">No matching findings for the active filter.</p>
+</div>
+
+<!-- ======================================================= 3. KEYWORD OPPORTUNITIES === -->
+<div class="section" id="sec-3">
+  <div class="section-header">
+    <div class="section-header-row">
+      <div class="section-header-title"><h2>3. Keyword Opportunities</h2></div>
+    </div>
+  </div>
+  <div class="highlight"><strong>Data Source:</strong> WebSearch (zero-paid-tool fallback) - Search volume, difficulty and rank are unmeasured without GSC or a paid keyword tool; rows are SERP-inferred.</div>
+<div class="svg-chart-wrap">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 118" width="100%" role="img" aria-label="Keyword Opportunity &amp; Intent Mix">
+    <text x="668" y="14" font-size="9.5" text-anchor="end" fill="#6b7280">17 Target Keywords</text>
+    <text x="12" y="14.0" font-size="10.5" font-weight="bold" fill="#1e3a5f">Opportunity Priority</text>
+    <rect x="12.0" y="20.0" width="656.0" height="18.0" rx="4" fill="#e2e8f0" />
+    <rect x="12.0" y="20.0" width="192.9" height="18.0" rx="2" fill="#2d6a4f" />
+    <text x="108.5" y="32.5" font-size="9" font-weight="bold" text-anchor="middle" fill="#ffffff">5</text>
+    <rect x="204.9" y="20.0" width="385.9" height="18.0" rx="2" fill="#d4740e" />
+    <text x="397.9" y="32.5" font-size="9" font-weight="bold" text-anchor="middle" fill="#111827">10</text>
+    <rect x="590.8" y="20.0" width="77.2" height="18.0" rx="2" fill="#94a3b8" />
+    <text x="629.4" y="32.5" font-size="9" font-weight="bold" text-anchor="middle" fill="#111827">2</text>
+    <rect x="12.0" y="45.0" width="8" height="8" rx="2" fill="#2d6a4f" />
+    <text x="23.0" y="52.0" font-size="9" fill="#334155">High: <tspan font-weight="bold" fill="#0f172a">5</tspan></text>
+    <rect x="157.0" y="45.0" width="8" height="8" rx="2" fill="#d4740e" />
+    <text x="168.0" y="52.0" font-size="9" fill="#334155">Medium: <tspan font-weight="bold" fill="#0f172a">10</tspan></text>
+    <rect x="302.0" y="45.0" width="8" height="8" rx="2" fill="#94a3b8" />
+    <text x="313.0" y="52.0" font-size="9" fill="#334155">Low: <tspan font-weight="bold" fill="#0f172a">2</tspan></text>
+    <text x="12" y="70.0" font-size="10.5" font-weight="bold" fill="#1e3a5f">Search Intent Mix</text>
+    <rect x="12.0" y="76.0" width="656.0" height="18.0" rx="4" fill="#e2e8f0" />
+    <rect x="12.0" y="76.0" width="115.8" height="18.0" rx="2" fill="#1e3a5f" />
+    <text x="69.9" y="88.5" font-size="9" font-weight="bold" text-anchor="middle" fill="#ffffff">3</text>
+    <rect x="127.8" y="76.0" width="38.6" height="18.0" rx="2" fill="#b8860b" />
+    <text x="147.1" y="88.5" font-size="9" font-weight="bold" text-anchor="middle" fill="#111827">1</text>
+    <rect x="166.4" y="76.0" width="38.6" height="18.0" rx="2" fill="#2d6a4f" />
+    <text x="185.6" y="88.5" font-size="9" font-weight="bold" text-anchor="middle" fill="#ffffff">1</text>
+    <rect x="204.9" y="76.0" width="463.1" height="18.0" rx="2" fill="#64748b" />
+    <text x="436.5" y="88.5" font-size="9" font-weight="bold" text-anchor="middle" fill="#ffffff">12</text>
+    <rect x="12.0" y="101.0" width="8" height="8" rx="2" fill="#1e3a5f" />
+    <text x="23.0" y="108.0" font-size="9" fill="#334155">Informational: <tspan font-weight="bold" fill="#0f172a">3</tspan></text>
+    <rect x="157.0" y="101.0" width="8" height="8" rx="2" fill="#b8860b" />
+    <text x="168.0" y="108.0" font-size="9" fill="#334155">Commercial: <tspan font-weight="bold" fill="#0f172a">1</tspan></text>
+    <rect x="302.0" y="101.0" width="8" height="8" rx="2" fill="#2d6a4f" />
+    <text x="313.0" y="108.0" font-size="9" fill="#334155">Transactional: <tspan font-weight="bold" fill="#0f172a">1</tspan></text>
+    <rect x="447.0" y="101.0" width="8" height="8" rx="2" fill="#64748b" />
+    <text x="458.0" y="108.0" font-size="9" fill="#334155">Navigational: <tspan font-weight="bold" fill="#0f172a">12</tspan></text>
+  </svg>
+  <div class="chart-caption">Keyword Opportunity &amp; Intent Mix across 17 target keywords.</div>
+</div>
+  <table>
+    <thead>
+      <tr><th>Keyword</th><th>Cluster</th><th>Intent</th><th>Difficulty</th><th>Opportunity</th><th>Current Ranking</th><th>Recommended Action</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>church Wayne NJ</strong></td><td>Local</td><td>Navigational</td><td>High (SERP-inferred)</td><td>High</td><td>Not in top results (WebSearch)</td><td>Optimize existing URL (<a href="https://bolfellowship.org/" target="_blank" rel="noopener noreferrer">https://bolfellowship.org/</a>)</td></tr>
+      <tr><td><strong>reformed baptist church Wayne NJ</strong></td><td>Local</td><td>Navigational</td><td>Low (SERP-inferred)</td><td>High</td><td>Not observed (WebSearch)</td><td>Optimize existing URL (<a href="https://bolfellowship.org/who-we-are/" target="_blank" rel="noopener noreferrer">https://bolfellowship.org/who-we-are/</a>)</td></tr>
+      <tr><td><strong>reformed baptist church Passaic County NJ</strong></td><td>Local</td><td>Navigational</td><td>Low (SERP-inferred)</td><td>High</td><td>Not in top results (WebSearch)</td><td>Optimize existing URL (<a href="https://bolfellowship.org/who-we-are/" target="_blank" rel="noopener noreferrer">https://bolfellowship.org/who-we-are/</a>)</td></tr>
+      <tr><td><strong>reformed baptist church near me</strong></td><td>Local</td><td>Navigational</td><td>Medium (SERP-inferred)</td><td>High</td><td>Unmeasured</td><td>Optimize existing URL (<a href="https://bolfellowship.org/visit/" target="_blank" rel="noopener noreferrer">https://bolfellowship.org/visit/</a>)</td></tr>
+      <tr><td><strong>Bread of Life Fellowship Wayne NJ</strong></td><td>Brand</td><td>Navigational</td><td>Low (SERP-inferred)</td><td>High</td><td>SermonAudio outranks site (WebSearch)</td><td>Optimize existing URL (<a href="https://bolfellowship.org/" target="_blank" rel="noopener noreferrer">https://bolfellowship.org/</a>)</td></tr>
+      <tr><td><strong>church service times Wayne NJ Sunday</strong></td><td>Local</td><td>Transactional</td><td>Medium (SERP-inferred)</td><td>Medium</td><td>Unmeasured</td><td>Optimize existing URL (<a href="https://bolfellowship.org/visit/" target="_blank" rel="noopener noreferrer">https://bolfellowship.org/visit/</a>)</td></tr>
+      <tr><td><strong>expository preaching church NJ</strong></td><td>Local</td><td>Navigational</td><td>Medium (SERP-inferred)</td><td>Medium</td><td>Unmeasured</td><td>Optimize existing URL (<a href="https://bolfellowship.org/" target="_blank" rel="noopener noreferrer">https://bolfellowship.org/</a>)</td></tr>
+      <tr><td><strong>biblical counseling Wayne NJ</strong></td><td>Service</td><td>Commercial</td><td>Medium (SERP-inferred)</td><td>Medium</td><td>Not in top results (WebSearch)</td><td>Optimize existing URL (<a href="https://bolfellowship.org/bold-class/" target="_blank" rel="noopener noreferrer">https://bolfellowship.org/bold-class/</a>)</td></tr>
+      <tr><td><strong>church North Arlington NJ</strong></td><td>Local (plant)</td><td>Navigational</td><td>Medium (SERP-inferred)</td><td>Medium</td><td>Unmeasured</td><td>Optimize existing URL (<a href="https://bolfellowship.org/kearny/" target="_blank" rel="noopener noreferrer">https://bolfellowship.org/kearny/</a>)</td></tr>
+      <tr><td><strong>church Kearny NJ</strong></td><td>Local (plant)</td><td>Navigational</td><td>Medium (SERP-inferred)</td><td>Low</td><td>Unmeasured</td><td>Optimize existing URL (<a href="https://bolfellowship.org/kearny/" target="_blank" rel="noopener noreferrer">https://bolfellowship.org/kearny/</a>)</td></tr>
+      <tr><td><strong>Daniel 6 sermon</strong></td><td>Sermons</td><td>Informational</td><td>High (SERP-inferred)</td><td>Medium</td><td>Unmeasured</td><td>Optimize existing URL (<a href="https://bolfellowship.org/sermons/" target="_blank" rel="noopener noreferrer">https://bolfellowship.org/sermons/</a>)</td></tr>
+      <tr><td><strong>1689 London Baptist Confession church New Jersey</strong></td><td>Doctrine</td><td>Navigational</td><td>Low (SERP-inferred)</td><td>Medium</td><td>Unmeasured</td><td>Optimize existing URL (<a href="https://bolfellowship.org/statement-of-faith/" target="_blank" rel="noopener noreferrer">https://bolfellowship.org/statement-of-faith/</a>)</td></tr>
+      <tr><td><strong>what is the gospel</strong></td><td>Gospel</td><td>Informational</td><td>High (SERP-inferred)</td><td>Low</td><td>Unmeasured</td><td>Optimize existing URL (<a href="https://bolfellowship.org/the-gospel/" target="_blank" rel="noopener noreferrer">https://bolfellowship.org/the-gospel/</a>)</td></tr>
+      <tr><td><strong>attributes of God study</strong></td><td>Teaching</td><td>Informational</td><td>Medium (SERP-inferred)</td><td>Medium</td><td>Unmeasured</td><td>Optimize existing URL (<a href="https://bolfellowship.org/" target="_blank" rel="noopener noreferrer">https://bolfellowship.org/</a>)</td></tr>
+      <tr><td><strong>men&#x27;s conference NJ 2026 christian</strong></td><td>Events</td><td>Navigational</td><td>Low (SERP-inferred)</td><td>Medium</td><td>Unmeasured</td><td>Optimize existing URL (<a href="https://bolfellowship.org/mens-conference-copy-2-copy/" target="_blank" rel="noopener noreferrer">https://bolfellowship.org/mens-conference-copy-2-copy/</a>)</td></tr>
+      <tr><td><strong>ladies conference NJ church 2026</strong></td><td>Events</td><td>Navigational</td><td>Low (SERP-inferred)</td><td>Medium</td><td>Unmeasured</td><td>Optimize existing URL (<a href="https://bolfellowship.org/2026-ladies-conference-registration/" target="_blank" rel="noopener noreferrer">https://bolfellowship.org/2026-ladies-conference-registration/</a>)</td></tr>
+      <tr><td><strong>Spanish church Wayne NJ / iglesia bautista reformada NJ</strong></td><td>Local</td><td>Navigational</td><td>Low (SERP-inferred)</td><td>Medium</td><td>Unmeasured</td><td>Optimize existing URL (<a href="https://bolfellowship.org/bold-course/membresia25-3/" target="_blank" rel="noopener noreferrer">https://bolfellowship.org/bold-course/membresia25-3/</a>)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ======================================================= 4. PEOPLE ALSO ASK & QUESTIONS === -->
+<div class="section" id="sec-4">
+  <div class="section-header">
+    <div class="section-header-row">
+      <div class="section-header-title"><h2>4. People Also Ask &amp; Question Queries</h2></div>
+    </div>
+  </div>
+  <p class="data-freshness">Source: Question-mining fallback (live Google PAA box hidden in WebSearch)</p>
+<div class="svg-chart-wrap">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 82" width="100%" role="img" aria-label="On-Site Question Coverage">
+    <text x="12" y="15" font-size="11" font-weight="bold" fill="#1e3a5f">On-Site Question Coverage</text>
+    <text x="668" y="15" font-size="10" font-weight="bold" text-anchor="end" fill="#4a5568">75% Fully Answered (6/8)</text>
+    <rect x="12.0" y="24.0" width="656.0" height="22.0" rx="5" fill="#e2e8f0" />
+    <rect x="12.0" y="24.0" width="492.0" height="22.0" rx="2" fill="#2d6a4f" />
+    <text x="258.0" y="38.5" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#ffffff">6</text>
+    <rect x="504.0" y="24.0" width="164.0" height="22.0" rx="2" fill="#c53030" />
+    <text x="586.0" y="38.5" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#ffffff">2</text>
+    <rect x="12.0" y="60" width="9" height="9" rx="2" fill="#2d6a4f" />
+    <text x="25.0" y="68" font-size="9.5" fill="#334155">Answered (Yes): <tspan font-weight="bold" fill="#0f172a">6</tspan></text>
+    <rect x="230.7" y="60" width="9" height="9" rx="2" fill="#d4740e" />
+    <text x="243.7" y="68" font-size="9.5" fill="#334155">Partial: <tspan font-weight="bold" fill="#0f172a">0</tspan></text>
+    <rect x="449.3" y="60" width="9" height="9" rx="2" fill="#c53030" />
+    <text x="462.3" y="68" font-size="9.5" fill="#334155">Unanswered Gap (No): <tspan font-weight="bold" fill="#0f172a">2</tspan></text>
+  </svg>
+  <div class="chart-caption">On-Site Question Coverage across 8 People Also Ask &amp; buyer questions.</div>
+</div>
+  <table>
+    <thead>
+      <tr><th>Question</th><th>Intent</th><th>Funnel Stage</th><th>Answered on Site</th><th>Target URL / Format</th><th>Source Type</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>What time is church on Sunday at Bread of Life Fellowship?</td><td>Informational</td><td>BOFU</td><td class="status-pass">Yes</td><td><a href="https://bolfellowship.org/visit/" target="_blank" rel="noopener noreferrer">https://bolfellowship.org/visit/</a> | Direct answer block</td><td>inferred_question</td></tr>
+      <tr><td>What should I expect visiting a Reformed Baptist church?</td><td>Informational</td><td>MOFU</td><td class="status-pass">Yes</td><td><a href="https://bolfellowship.org/visit/" target="_blank" rel="noopener noreferrer">https://bolfellowship.org/visit/</a> | Direct answer block</td><td>inferred_question</td></tr>
+      <tr><td>Is there parking / what address do I use for GPS?</td><td>Informational</td><td>BOFU</td><td class="status-pass">Yes</td><td><a href="https://bolfellowship.org/visit/" target="_blank" rel="noopener noreferrer">https://bolfellowship.org/visit/</a> | Direct answer block</td><td>inferred_question</td></tr>
+      <tr><td>Is there a children&#x27;s ministry or nursery?</td><td>Informational</td><td>BOFU</td><td class="status-fail">No</td><td><a href="https://bolfellowship.org/visit/" target="_blank" rel="noopener noreferrer">https://bolfellowship.org/visit/</a> | FAQ</td><td>inferred_question</td></tr>
+      <tr><td>What does a Reformed Baptist church believe?</td><td>Informational</td><td>TOFU</td><td class="status-pass">Yes</td><td><a href="https://bolfellowship.org/statement-of-faith/" target="_blank" rel="noopener noreferrer">https://bolfellowship.org/statement-of-faith/</a> | Direct answer block</td><td>inferred_question</td></tr>
+      <tr><td>Can I watch the service online?</td><td>Informational</td><td>MOFU</td><td class="status-pass">Yes</td><td><a href="https://bolfellowship.org/stream/" target="_blank" rel="noopener noreferrer">https://bolfellowship.org/stream/</a> | Direct answer block</td><td>inferred_question</td></tr>
+      <tr><td>Does the church offer biblical counseling?</td><td>Informational</td><td>MOFU</td><td class="status-pass">Yes</td><td><a href="https://bolfellowship.org/bold-class/" target="_blank" rel="noopener noreferrer">https://bolfellowship.org/bold-class/</a> | Direct answer block</td><td>inferred_question</td></tr>
+      <tr><td>Are services available in Spanish?</td><td>Informational</td><td>MOFU</td><td class="status-fail">No</td><td><a href="https://bolfellowship.org/visit/" target="_blank" rel="noopener noreferrer">https://bolfellowship.org/visit/</a> | FAQ</td><td>inferred_question</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ======================================================= 5. COMPETITIVE & CONTENT GAPS === -->
+<div class="section" id="sec-5">
+  <div class="section-header">
+    <div class="section-header-row">
+      <div class="section-header-title"><h2>5. Competitive Snapshot &amp; Content Gaps</h2></div>
+    </div>
+  </div>
+  <h3>5.1 Competitor Comparison Snapshot</h3>
+  <p><strong>Selection Method:</strong> Wayne-area church results and directories seen on &#x27;church Wayne NJ&#x27; and &#x27;reformed baptist church Passaic County NJ&#x27; WebSearch queries | <strong>Competitors Compared:</strong> Wayne Presbyterian Church, Preakness Valley United Reformed Church, Trinity Baptist Church, Montville (tbcnj)</p>
+  <table>
+    <thead><tr><th>Dimension</th><th>Your Site</th><th>Competitors</th><th>Winner</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Presence in &#x27;church Wayne NJ&#x27; results</strong></td><td>Only via SermonAudio</td><td>Listed in several directories (FaithStreet, USA Churches, GriefShare)</td><td>Competitors</td></tr>
+      <tr><td><strong>Sermon library depth</strong></td><td>1,667 sermons with audio</td><td>Mostly hosted only on SermonAudio</td><td>You</td></tr>
+      <tr><td><strong>Structured data / entity clarity</strong></td><td>None</td><td>Unverified</td><td>Unknown</td></tr>
+    </tbody></table>
+  <h3>5.2 Content Gap Matrix</h3>
+  <table>
+    <thead>
+      <tr><th>Topic / Gap</th><th>Intent / Stage</th><th>Competitor Coverage</th><th>Site Status / Gap Type</th><th>Priority</th><th>Recommended Content</th><th>Why It Matters</th><th>Effort</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Plain-language &#x27;What is a Reformed Baptist church?&#x27; explainer</strong></td><td>TOFU</td><td>-</td><td>Missing page</td><td class="status-warn">Medium</td><td>Guide</td><td>Bridges the doctrinal identity to visitor searches</td><td>Medium</td></tr>
+      <tr><td><strong>Visitor FAQ (children, dress, length of service, Spanish, parking)</strong></td><td>BOFU</td><td>-</td><td>Thin coverage</td><td class="status-fail">High</td><td>FAQ section on /visit/</td><td>Answers first-time visitor questions directly</td><td>Low</td></tr>
+      <tr><td><strong>Biblical counseling service page</strong></td><td>MOFU</td><td>-</td><td>Thin coverage</td><td class="status-warn">Medium</td><td>Service page</td><td>No local church ranks for &#x27;biblical counseling Wayne NJ&#x27;</td><td>Medium</td></tr>
+      <tr><td><strong>Sermon transcripts and summaries</strong></td><td>TOFU</td><td>-</td><td>Thin coverage</td><td class="status-fail">High</td><td>Transcript + summary</td><td>Turns 1,667 audio pages into indexable, citable text</td><td>High</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ======================================================= 6. AI SEARCH & ENTITY READINESS === -->
+<div class="section" id="sec-6">
+  <div class="section-header">
+    <div class="section-header-row">
+      <div class="section-header-title"><h2>6. AI Search, Visibility &amp; Entity Integrity</h2></div>
+    </div>
+  </div>
+  <h3>6.1 AI Search &amp; Agentic Readiness</h3>
+  <p>AI crawlers allowed; no schema or llms.txt; brand entity is unclear off-site.</p>
+  <div class="four-col">
+    <div class="col">      <div class="metric-card">
+        <div class="value" style="color: #c53030;">45/100</div>
+        <div class="label">AI Readiness Score</div>
+      </div>
+</div>
+    <div class="col">      <div class="metric-card">
+        <div class="value" style="color: #d4740e;">50/100</div>
+        <div class="label">Citability Score</div>
+      </div>
+</div>
+    <div class="col">      <div class="metric-card">
+        <div class="value" style="color: #1e3a5f;">Not measured (Lighthouse unavailable)</div>
+        <div class="label">Agentic Browsing</div>
+      </div>
+</div>
+    <div class="col">      <div class="metric-card">
+        <div class="value" style="color: #4a5568;">Missing</div>
+        <div class="label">llms.txt</div>
+      </div>
+</div>
+  </div>
+  <table>
+    <thead><tr><th>AI Crawler / Policy</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>GPTBot</td><td class="status-pass">allowed (default)</td></tr>
+      <tr><td>ClaudeBot</td><td class="status-pass">allowed (default)</td></tr>
+      <tr><td>Google-Extended</td><td class="status-pass">allowed (default)</td></tr>
+      <tr><td>PerplexityBot</td><td class="status-pass">allowed (default)</td></tr>
+    </tbody></table>
+  <h3>6.2 Search &amp; Entity Grounding Check (WebSearch Proxy)</h3>
+  <div class="highlight"><strong>Point-in-Time Snapshot Disclaimer (Captured: 2026-12-02, Method: Search &amp; Entity Grounding Check (WebSearch Proxy)):</strong> Point-in-time directional snapshot from one search engine; not Google rankings or live assistant answers.</div>
+<div class="svg-chart-wrap">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 104" width="100%" role="img" aria-label="Visibility vs. Domain Citation Gap">
+    <text x="12" y="16" font-size="11" font-weight="bold" fill="#1e3a5f">Visibility vs. Domain Citation Gap</text>
+    <text x="668" y="16" font-size="9.5" text-anchor="end" fill="#6b7280">5 Tested Queries</text>
+    <text x="12" y="47" font-size="10.5" fill="#1e293b">Brand / Topic Appeared in Results</text>
+    <rect x="232.0" y="34" width="326.0" height="18.0" rx="4" fill="#e2e8f0" />
+    <rect x="232.0" y="34" width="130.4" height="18.0" rx="4" fill="#1e3a5f" />
+    <text x="568" y="47" font-size="10.5" font-weight="bold" fill="#1e3a5f">2 / 5 (40%)</text>
+    <text x="12" y="79" font-size="10.5" fill="#1e293b">Own Domain Directly Cited</text>
+    <rect x="232.0" y="66" width="326.0" height="18.0" rx="4" fill="#e2e8f0" />
+    <text x="568" y="79" font-size="10.5" font-weight="bold" fill="#c53030">0 / 5 (0%)</text>
+  </svg>
+  <div class="chart-caption">Visibility vs. Domain Citation Gap (comparing overall brand/topic presence against direct own-domain citations).</div>
+</div>
+  <table>
+    <thead><tr><th>Query</th><th>Appeared</th><th>Domain Cited</th><th>Cited Sources</th><th>Factual Errors</th></tr></thead>
+    <tbody>
+      <tr><td>Bread of Life Fellowship Wayne NJ</td><td class="status-pass">Yes</td><td class="status-fail">No</td><td>sermonaudio.com, reformedreader.org</td><td class="status-fail">Directory lists bol_fellowship@yahoo.com; mixes Kearny and North Arlington locations</td></tr>
+      <tr><td>church Wayne NJ</td><td class="status-pass">Yes</td><td class="status-fail">No</td><td>sermonaudio.com/solo/breadoflife</td><td class="status-pass">None</td></tr>
+      <tr><td>reformed baptist church Passaic County NJ expository preaching</td><td class="status-fail">No</td><td class="status-fail">No</td><td>sermonaudio.com (other churches)</td><td class="status-pass">None</td></tr>
+      <tr><td>biblical counseling Wayne NJ church</td><td class="status-fail">No</td><td class="status-fail">No</td><td>theravive.com, psychologytoday.com</td><td class="status-pass">None</td></tr>
+      <tr><td>Louis Morales sermon Daniel bolfellowship</td><td class="status-fail">No</td><td class="status-fail">No</td><td>None</td><td class="status-pass">None</td></tr>
+    </tbody>
+  </table>
+  <p class="data-freshness"><strong>30-Day Recheck Target:</strong> 2027-01-01</p>
+  <h3>6.3 Off-Site Entity &amp; Fact Consistency</h3>
+  <p><strong>Canonical Name:</strong> Bread of Life Fellowship | <strong>Alternate Names:</strong> Bread of Life Fellowship Church, BOLFC, Bread of Life Kearny</p>
+  <h4>Verified Profiles &amp; Directories</h4>
+  <table>
+    <thead><tr><th>Platform</th><th>URL / Handle</th><th>Status</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>SermonAudio</td><td><a href="https://www.sermonaudio.com/broadcasters/breadoflife/" target="_blank" rel="noopener noreferrer">https://www.sermonaudio.com/broadcasters/breadoflife/</a></td><td class="status-pass">Aligned</td><td>Outranks the site for brand queries</td></tr>
+      <tr><td>Directory</td><td><a href="https://reformedreader.org/rbnewjersey.htm" target="_blank" rel="noopener noreferrer">https://reformedreader.org/rbnewjersey.htm</a></td><td class="status-warn">Stale</td><td>Old Yahoo email</td></tr>
+      <tr><td>GBP</td><td>Google Maps place &#x27;Bread of Life Fellowship&#x27;</td><td class="status-fail">Aligned; No site link</td><td>Ownership and website field not verified</td></tr>
+    </tbody></table>
+  <h4>Cross-Page &amp; Off-Site Fact Contradictions</h4>
+  <table>
+    <thead><tr><th>Fact / Attribute</th><th>On-Site Claim</th><th>Conflicting Claim</th><th>Source / Action</th><th>Severity</th></tr></thead>
+    <tbody>
+      <tr><td colspan="5">Site /kearny/ calls the plant both &#x27;Risen Savior Church, North Arlington&#x27; and &#x27;Bread of Life Kearny&#x27;</td></tr>
+    </tbody></table>
+</div>
+
+<!-- ======================================================= 7. SUPPLEMENTARY FINDINGS === -->
+<div class="section" id="sec-7">
+  <div class="section-header">
+    <div class="section-header-row">
+      <div class="section-header-title"><h2>7. Supplementary Findings</h2></div>
+    </div>
+  </div>
+  <h3>7.1 Backlinks &amp; Authority</h3>
+  <ul>
+    <li><strong>Note:</strong> Not measured: no Moz/Bing credentials; Common Crawl unreachable from this environment</li>
+  </ul>
+  <h3>7.2 Visual Mobile</h3>
+  <ul>
+    <li><strong>Note:</strong> No screenshots: Chromium download blocked</li>
+  </ul>
+</div>
+
+<!-- ======================================================= 8. READY-TO-PASTE FIX KIT === -->
+<div class="section" id="sec-8">
+  <div class="section-header">
+    <div class="section-header-row">
+      <div class="section-header-title"><h2>8. Ready-to-Paste Fix Kit</h2></div>
+    </div>
+  </div>
+  <p>Implementation-ready snippets for engineers and CMS editors. Review all placeholders and verify against production configuration before deploying.</p>
+  <div class="highlight">
+    <span class="status-warn">Review Required:</span> Unconfirmed facts to verify before deploying fix-kit files:
+    <ul>
+      <li>TO CONFIRM: Google Business Profile ownership</li>
+      <li>TO CONFIRM: Risen Savior Church website</li>
+      <li>TO CONFIRM: host approval to remove Crawl-delay</li>
+    </ul>
+  </div>
+  <div class="fix-card">
+    <div class="fix-card-header">
+      <div class="fix-card-title">1. Church JSON-LD</div>
+      <div class="fix-card-actions"><button type="button" class="copy-code-btn no-print" data-action="copy-code" data-default-label="Copy Snippet">Copy Snippet</button></div>
+    </div>
+    <div class="fix-meta">Target: Site-wide &lt;head&gt; | Type: jsonld | Impact: High | Effort: Low</div>
+    <pre class="code-block"><code>{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@type&quot;: &quot;Church&quot;,
+  &quot;@id&quot;: &quot;https://bolfellowship.org/#church&quot;,
+  &quot;name&quot;: &quot;Bread of Life Fellowship&quot;,
+  &quot;alternateName&quot;: [&quot;Bread of Life Fellowship Church&quot;, &quot;BOLFC&quot;],
+  &quot;url&quot;: &quot;https://bolfellowship.org/&quot;,
+  &quot;logo&quot;: &quot;https://media.bolfellowship.org/BOL_icon.png&quot;,
+  &quot;image&quot;: &quot;https://media.bolfellowship.org/BOL_icon.png&quot;,
+  &quot;telephone&quot;: &quot;+1-201-907-0300&quot;,
+  &quot;address&quot;: {
+    &quot;@type&quot;: &quot;PostalAddress&quot;,
+    &quot;streetAddress&quot;: &quot;1559 Hamburg Turnpike&quot;,
+    &quot;addressLocality&quot;: &quot;Wayne&quot;,
+    &quot;addressRegion&quot;: &quot;NJ&quot;,
+    &quot;postalCode&quot;: &quot;07470&quot;,
+    &quot;addressCountry&quot;: &quot;US&quot;
+  },
+  &quot;geo&quot;: {
+    &quot;@type&quot;: &quot;GeoCoordinates&quot;,
+    &quot;latitude&quot;: 40.9660954,
+    &quot;longitude&quot;: -74.2571442
+  },
+  &quot;hasMap&quot;: &quot;https://www.google.com/maps/place/Bread+of+Life+Fellowship/@40.9660549,-74.2568674,17z&quot;,
+  &quot;sameAs&quot;: [
+    &quot;https://www.facebook.com/bolfellowship&quot;,
+    &quot;https://www.youtube.com/BOLFNJ&quot;,
+    &quot;https://www.twitter.com/bolfnj&quot;,
+    &quot;https://www.sermonaudio.com/broadcasters/breadoflife/&quot;
+  ]
+}
+</code></pre>
+  </div>
+  <div class="fix-card">
+    <div class="fix-card-header">
+      <div class="fix-card-title">2. Sermon page JSON-LD template</div>
+      <div class="fix-card-actions"><button type="button" class="copy-code-btn no-print" data-action="copy-code" data-default-label="Copy Snippet">Copy Snippet</button></div>
+    </div>
+    <div class="fix-meta">Target: Sermon single template | Type: jsonld | Impact: Medium | Effort: Medium</div>
+    <pre class="code-block"><code>{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@type&quot;: &quot;CreativeWork&quot;,
+  &quot;@id&quot;: &quot;{{permalink}}#sermon&quot;,
+  &quot;name&quot;: &quot;{{sermon_title}}&quot;,
+  &quot;url&quot;: &quot;{{permalink}}&quot;,
+  &quot;datePublished&quot;: &quot;{{sermon_date_iso8601}}&quot;,
+  &quot;description&quot;: &quot;{{sermon_description_first_160_chars}}&quot;,
+  &quot;about&quot;: &quot;{{bible_passage}}&quot;,
+  &quot;author&quot;: {&quot;@type&quot;: &quot;Person&quot;, &quot;name&quot;: &quot;{{preacher_name}}&quot;, &quot;url&quot;: &quot;{{speaker_archive_url}}&quot;},
+  &quot;isPartOf&quot;: {&quot;@type&quot;: &quot;CreativeWorkSeries&quot;, &quot;name&quot;: &quot;{{series_name}}&quot;, &quot;url&quot;: &quot;{{series_archive_url}}&quot;},
+  &quot;publisher&quot;: {&quot;@id&quot;: &quot;https://bolfellowship.org/#church&quot;},
+  &quot;inLanguage&quot;: &quot;en-US&quot;,
+  &quot;associatedMedia&quot;: {
+    &quot;@type&quot;: &quot;AudioObject&quot;,
+    &quot;name&quot;: &quot;{{sermon_title}}&quot;,
+    &quot;embedUrl&quot;: &quot;{{sermonaudio_embed_url}}&quot;,
+    &quot;uploadDate&quot;: &quot;{{sermon_date_iso8601}}&quot;
+  }
+}
+</code></pre>
+  </div>
+  <div class="fix-card">
+    <div class="fix-card-header">
+      <div class="fix-card-title">3. Cleaned robots.txt</div>
+      <div class="fix-card-actions"><button type="button" class="copy-code-btn no-print" data-action="copy-code" data-default-label="Copy Snippet">Copy Snippet</button></div>
+    </div>
+    <div class="fix-meta">Target: /robots.txt | Type: txt | Impact: Low | Effort: Low</div>
+    <pre class="code-block"><code># Proposed bolfellowship.org/robots.txt
+# Keeps every existing site-owner rule; changes are marked.
+User-agent: *
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+# CHANGED: removed &quot;Crawl-delay: 10&quot;. Google ignores it; Bing honours it, so
+# about 3,000 URLs refresh slowly. Delete this line only if the host (WP Engine) is fine with normal crawl rates.
+Disallow: /events/action~*/
+Disallow: /*controller=ai1ec_exporter_controller*
+Disallow: /*/action~*/
+# The many per-path action~ lines in the current file are already covered by
+# &quot;/*/action~*/&quot; above and can be dropped (test-event-page, calendar-old, etc.).
+
+Sitemap: https://bolfellowship.org/wp-sitemap.xml
+</code></pre>
+  </div>
+  <div class="fix-card">
+    <div class="fix-card-header">
+      <div class="fix-card-title">4. Titles and descriptions</div>
+      <div class="fix-card-actions"><button type="button" class="copy-code-btn no-print" data-action="copy-code" data-default-label="Copy Snippet">Copy Snippet</button></div>
+    </div>
+    <div class="fix-meta">Target: SEO plugin | Type: csv | Impact: Medium | Effort: Low</div>
+    <pre class="code-block"><code>url,current_title,proposed_title,current_description,proposed_description,rationale
+https://bolfellowship.org/,&quot;Bread of Life Fellowship Church | Wayne, NJ&quot;,&quot;Bread of Life Fellowship | Reformed Baptist Church, Wayne NJ&quot;,&quot;Join Bread of Life Fellowship Church in Wayne, NJ Sundays at 12:00 PM...&quot;,(keep current),&quot;Adds &#x27;Reformed Baptist church&#x27; (the identity stated on /who-we-are/) to the homepage title; still under 60 chars&quot;
+https://bolfellowship.org/contact-us/,Contact Us | Bread of Life Fellowship Church,Contact Us | Bread of Life Fellowship Church in Wayne NJ,&quot;Contact Bread of Life Fellowship in Wayne, NJ...&quot;,(keep current),&quot;Page body has ~2 visible words; add address, phone, service time and map as plain text (see 05)&quot;
+https://bolfellowship.org/kearny/,Church Plant | Bread of Life Fellowship Church,Risen Savior Church (North Arlington NJ) | Our Church Plant,&quot;As of July 2024, our church plant in N. Arlington is...&quot;,&quot;Risen Savior Church, our church plant at 153 Ridge Road, North Arlington, NJ. Sunday worship 11 AM; Wednesday Bible study &amp; prayer 7:15 PM.&quot;,&quot;Title says &#x27;Church Plant&#x27; with no place or name; facts taken from the page itself&quot;
+https://bolfellowship.org/series/messiah-in-matthew/,Messiah in Matthew | Bread of Life Fellowship Church,Messiah in Matthew: Sermon Series | Bread of Life Fellowship,(none),&quot;Sermons from the Messiah in Matthew series preached at Bread of Life Fellowship in Wayne, NJ. Listen or watch every message in order.&quot;,&quot;Series archives have no meta description&quot;
+https://bolfellowship.org/speakers/pastor-joseph-losardo/,Pastor Joseph LoSardo | Bread of Life Fellowship Church,Pastor Joseph LoSardo: Sermons | Bread of Life Fellowship,(none),&quot;Sermons preached by Pastor Joseph LoSardo at Bread of Life Fellowship, a Reformed Baptist church in Wayne, NJ.&quot;,&quot;Speaker archives have no meta description&quot;
+https://bolfellowship.org/sign-up-for-the-friday-bread-of-life-newsletter/,Sign Up for the Friday Bread of Life Newsletter | BOLFC,Friday Newsletter Sign-Up | Bread of Life Fellowship,(none),&quot;Get the Friday Bread of Life newsletter: the week&#x27;s sermon, devotional and church news from Bread of Life Fellowship in Wayne, NJ.&quot;,&quot;Missing description; inconsistent &#x27;BOLFC&#x27; suffix&quot;
+https://bolfellowship.org/topics/sermon-devotional/,Sermon Devotional | Bread of Life Fellowship Church,Sermon Devotionals | Bread of Life Fellowship,(none),&quot;Weekly devotionals that walk through each Lord&#x27;s Day sermon from Bread of Life Fellowship in Wayne, NJ.&quot;,&quot;Missing description&quot;
+https://bolfellowship.org/sermons/appeal-approaching-gods-presence-with-confidence-in-the-midst-of-enemies/,Appeal: Approaching God’s Presence with Confidence in the Midst of Ene... (82 chars),Appeal: Approaching God with Confidence (Psalm 17) | BOLFC,(keep),(keep),&quot;Title is 82 chars and gets truncated; Psalm 17 is named in the page description&quot;
+</code></pre>
+  </div>
+  <div class="fix-card">
+    <div class="fix-card-header">
+      <div class="fix-card-title">5. Homepage, contact, plant page copy and off-site fixes</div>
+      <div class="fix-card-actions"><button type="button" class="copy-code-btn no-print" data-action="copy-code" data-default-label="Copy Snippet">Copy Snippet</button></div>
+    </div>
+    <div class="fix-meta">Target: Pages + listings | Type: md | Impact: High | Effort: Low</div>
+    <pre class="code-block"><code># Copy and off-site fixes: bolfellowship.org
+
+Every fact below was taken from bolfellowship.org itself (/visit/, /who-we-are/, /kearny/, footer).
+Items marked **TO CONFIRM** need a staff check before publishing.
+
+## 1. Homepage intro block (add above &quot;Featured Blogpost&quot;)
+
+The homepage has about 77 words of body text. The church&#x27;s name, denomination and
+what a visitor can expect are missing from the body. Suggested block (about 110 words):
+
+&gt; ## A Reformed Baptist church in Wayne, NJ
+&gt; Bread of Life Fellowship is a Reformed Baptist church meeting every Sunday at
+&gt; 12:00 PM at 1559 Hamburg Turnpike, Wayne, NJ, in the Calvary Gospel Church building.
+&gt; Our worship includes prayers of supplication and confession, doctrinally sound
+&gt; songs, the reading of Scripture, expository Christ-centered preaching, and the
+&gt; Lord&#x27;s Table each week. Guests are always welcome. Can&#x27;t join in person? The
+&gt; service is streamed live on YouTube, and hundreds of past sermons are in our
+&gt; [sermon library](/sermons/).
+&gt; [Plan your visit →](/visit/)
+
+Make &quot;Bread of Life Fellowship&quot; the page&#x27;s single H1. Demote the three current
+H1s (featured post, &quot;Our Lord&#x27;s Day sermon is online!&quot;, &quot;Worship Service&quot;) to H2.
+
+## 2. Contact page (/contact-us/)
+
+The main content area currently has about 2 words of crawlable text, so the form or
+widget isn&#x27;t readable. Add plain text above the form:
+
+&gt; **Bread of Life Fellowship**
+&gt; 1559 Hamburg Turnpike, Wayne, NJ 07470 (GPS: 1413 Parkview Dr.)
+&gt; Phone: 201-907-0300
+&gt; Sunday worship: 12:00 PM, also streamed on YouTube
+
+## 3. Church plant page (/kearny/)
+
+The page leads with &quot;Risen Savior Church, North Arlington&quot;, but the slug, the H1 (&quot;Church Plant&quot;)
+and the body (&quot;Bread of Life Kearny&quot;, &quot;almost 4 years in&quot;) still describe the 2019 Kearny
+launch. Retitle it for Risen Savior Church and move the history under an &quot;Our Story&quot;
+heading. **TO CONFIRM:** whether Risen Savior has its own website. If so, link to it so the two
+churches aren&#x27;t confused in search.
+
+## 4. Off-site listings to correct
+
+| Listing | Issue seen | Fix |
+|---|---|---|
+| reformedreader.org NJ directory | Lists `bol_fellowship@yahoo.com` and an older location set | Email the directory maintainer with current address, phone and website |
+| SermonAudio broadcaster page | Outranks bolfellowship.org for &quot;Bread of Life Fellowship Wayne NJ&quot; | Make sure the SermonAudio profile links to https://bolfellowship.org/ and /visit/ |
+| Google Business Profile (&quot;Bread of Life Fellowship&quot;, place link in site footer) | Not verified in this audit | **TO CONFIRM:** claim/verify, set the website to https://bolfellowship.org/, add Sunday 12 PM service hours, add photos |
+| Facebook, YouTube, Twitter | Not checked for consistency | Use the same name, &quot;Bread of Life Fellowship&quot;, and the same address/phone everywhere |
+</code></pre>
+  </div>
+</div>
+
+<!-- ======================================================= 9. ACTION PLAN === -->
+<div class="section" id="sec-9">
+  <div class="section-header">
+    <div class="section-header-row">
+      <div class="section-header-title"><h2>9. Action Plan</h2></div>
+    </div>
+  </div>
+
+  <div class="roadmap-phase">
+    <h4>Phase 1: Critical Fixes <span class="effort">Week 1</span></h4>
+    <ul>
+      <li class="action-check-item"><label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="plan-1-1-fix-www-cloudflare-1014" data-title="Fix www (Cloudflare 1014)" data-severity="" data-category-label="Phase 1: Critical Fixes"> </label><span class="action-text">Fix www (Cloudflare 1014)</span></li>
+      <li class="action-check-item"><label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="plan-1-2-add-church-json-ld" data-title="Add Church JSON-LD" data-severity="" data-category-label="Phase 1: Critical Fixes"> </label><span class="action-text">Add Church JSON-LD</span></li>
+      <li class="action-check-item"><label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="plan-1-3-homepage-intro-single-h1" data-title="Homepage intro + single H1" data-severity="" data-category-label="Phase 1: Critical Fixes"> </label><span class="action-text">Homepage intro + single H1</span></li>
+      <li class="action-check-item"><label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="plan-1-4-contact-page-plain-text-" data-title="Contact page plain-text NAP" data-severity="" data-category-label="Phase 1: Critical Fixes"> </label><span class="action-text">Contact page plain-text NAP</span></li>
+    </ul>
+  </div>
+  <div class="roadmap-phase">
+    <h4>Phase 2: High-Impact Improvements <span class="effort">Weeks 2-3</span></h4>
+    <ul>
+      <li class="action-check-item"><label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="plan-2-1-20-missing-meta-descript" data-title="20 missing meta descriptions + taxonomy template" data-severity="" data-category-label="Phase 2: High-Impact Improvements"> </label><span class="action-text">20 missing meta descriptions + taxonomy template</span></li>
+      <li class="action-check-item"><label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="plan-2-2-unpublish-copy-legacy-pa" data-title="Unpublish -copy/legacy pages" data-severity="" data-category-label="Phase 2: High-Impact Improvements"> </label><span class="action-text">Unpublish -copy/legacy pages</span></li>
+      <li class="action-check-item"><label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="plan-2-3-noindex-scripture-taxono" data-title="Noindex scripture taxonomy" data-severity="" data-category-label="Phase 2: High-Impact Improvements"> </label><span class="action-text">Noindex scripture taxonomy</span></li>
+      <li class="action-check-item"><label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="plan-2-4-rewrite-kearny-for-risen" data-title="Rewrite /kearny/ for Risen Savior Church" data-severity="" data-category-label="Phase 2: High-Impact Improvements"> </label><span class="action-text">Rewrite /kearny/ for Risen Savior Church</span></li>
+      <li class="action-check-item"><label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="plan-2-5-claim-verify-gbp" data-title="Claim/verify GBP" data-severity="" data-category-label="Phase 2: High-Impact Improvements"> </label><span class="action-text">Claim/verify GBP</span></li>
+    </ul>
+  </div>
+  <div class="roadmap-phase">
+    <h4>Phase 3: Content &amp; Authority <span class="effort">Month 2</span></h4>
+    <ul>
+      <li class="action-check-item"><label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="plan-3-1-sermon-schema-template" data-title="Sermon schema template" data-severity="" data-category-label="Phase 3: Content &amp; Authority"> </label><span class="action-text">Sermon schema template</span></li>
+      <li class="action-check-item"><label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="plan-3-2-expand-sermon-summaries-" data-title="Expand sermon summaries / transcripts" data-severity="" data-category-label="Phase 3: Content &amp; Authority"> </label><span class="action-text">Expand sermon summaries / transcripts</span></li>
+      <li class="action-check-item"><label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="plan-3-3-visitor-faq" data-title="Visitor FAQ" data-severity="" data-category-label="Phase 3: Content &amp; Authority"> </label><span class="action-text">Visitor FAQ</span></li>
+      <li class="action-check-item"><label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="plan-3-4-biblical-counseling-page" data-title="Biblical counseling page" data-severity="" data-category-label="Phase 3: Content &amp; Authority"> </label><span class="action-text">Biblical counseling page</span></li>
+      <li class="action-check-item"><label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="plan-3-5-correct-directory-listin" data-title="Correct directory listings" data-severity="" data-category-label="Phase 3: Content &amp; Authority"> </label><span class="action-text">Correct directory listings</span></li>
+    </ul>
+  </div>
+  <div class="roadmap-phase">
+    <h4>Phase 4: Monitoring &amp; Iteration <span class="effort">Ongoing</span></h4>
+    <ul>
+      <li class="action-check-item"><label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="plan-4-1-set-up-google-search-con" data-title="Set up Google Search Console + Bing Webmaster Tools" data-severity="" data-category-label="Phase 4: Monitoring &amp; Iteration"> </label><span class="action-text">Set up Google Search Console + Bing Webmaster Tools</span></li>
+      <li class="action-check-item"><label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="plan-4-2-monthly-page-checks-on-s" data-title="Monthly page_checks on sample" data-severity="" data-category-label="Phase 4: Monitoring &amp; Iteration"> </label><span class="action-text">Monthly page_checks on sample</span></li>
+      <li class="action-check-item"><label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="plan-4-3-30-day-recheck" data-title="30-day recheck" data-severity="" data-category-label="Phase 4: Monitoring &amp; Iteration"> </label><span class="action-text">30-day recheck</span></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ======================================================= 10. 30-DAY RECHECK SCHEDULE === -->
+<div class="section" id="sec-10">
+  <div class="section-header">
+    <div class="section-header-row">
+      <div class="section-header-title"><h2>10. 30-Day Recheck Schedule</h2></div>
+    </div>
+  </div>
+  <div class="highlight"><strong>Target Recheck Date:</strong> 2027-01-01</div>
+  <table>
+    <thead><tr><th>Check / Metric</th><th>Baseline</th><th>Target</th><th>Verification Method</th><th>Due</th></tr></thead>
+    <tbody>
+      <tr><td colspan="5">curl -sI https://www.bolfellowship.org/ returns 301</td></tr>
+      <tr><td colspan="5">Rich Results Test shows Church entity</td></tr>
+      <tr><td colspan="5">Re-run the 5 search queries</td></tr>
+      <tr><td colspan="5">Re-run page_checks on the same 66-URL sample</td></tr>
+    </tbody></table>
+</div>
+
+<!-- ======================================================= 11. SCOPE, SOURCES & LIMITATIONS === -->
+<div class="section section-trailing" id="sec-11">
+  <hr class="divider">
+  <h3>11. Scope, Sources &amp; Data Limitations</h3>
+  <p>Audited URL: <strong>https://bolfellowship.org/</strong> | Pages Crawled: <strong>66</strong> | HTML Pages: <strong>66</strong> | Sitemap URLs: <strong>3007</strong></p>
+  <table>
+    <thead><tr><th>Data Source</th><th>Status / Coverage</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>curl via proxy (manual Stage 0)</td><td>Used</td><td>-</td></tr>
+      <tr><td>page_checks.py --file</td><td>Used</td><td>-</td></tr>
+      <tr><td>content_quality.py</td><td>Used</td><td>-</td></tr>
+      <tr><td>seo_updates.py</td><td>Used</td><td>-</td></tr>
+      <tr><td>WebSearch</td><td>Used</td><td>-</td></tr>
+    </tbody>
+  </table>
+  <div class="highlight">
+    <strong>Unavailable Data Sources:</strong>
+    <ul>
+      <li>GSC</li>
+      <li>GA4</li>
+      <li>CrUX</li>
+      <li>PageSpeed Insights</li>
+      <li>DataForSEO</li>
+      <li>Playwright rendering</li>
+      <li>crawl_site.py</li>
+      <li>Backlink data</li>
+    </ul>
+  </div>
+  <h4>Data Limitations &amp; Caveats</h4>
+  <ul>
+    <li>Sample of 66 of 3,007 sitemap URLs (all 36 pages + stratified posts, sermons, courses, events and taxonomies). Site-wide counts are extrapolated from the sample.</li>
+    <li>claude-seo&#x27;s own crawler and renderer refused to run because this container has no local DNS (its SSRF guard resolves each host). Pages were fetched with curl through the proxy and analysed with the tool&#x27;s file-based checks.</li>
+    <li>No JavaScript rendering, screenshots, Lighthouse, PageSpeed, CrUX, GSC, GA4 or backlink data.</li>
+    <li>Search checks used a general web search engine, not Google; treat as directional.</li>
+    <li>http:// redirects could not be tested (the proxy carries HTTPS only).</li>
+    <li>media.bolfellowship.org images weren&#x27;t fetched; image file sizes and formats are unmeasured.</li>
+  </ul>
+  <p style="color: #6b7280; font-size: 9pt; margin-top: 5mm;">Report generated by Claude SEO for bolfellowship.org, December 02, 2026.</p>
+</div>
+</main>
+<script>
+(function() {
+  "use strict";
+  var toolbar = document.querySelector(".workbench-toolbar");
+  if (!toolbar) return;
+
+  var domainKey = toolbar.getAttribute("data-storage-key") || ("claude-seo:" + (toolbar.getAttribute("data-domain") || "report") + ":default:00000000");
+  var themeKey = domainKey + ":theme";
+  var state = { severity: "all", category: "all", query: "", checked: {} };
+
+  function loadChecked() {
+    try {
+      var raw = window.localStorage.getItem(domainKey);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+          var clean = {};
+          Object.keys(parsed).forEach(function(k) {
+            if (Object.prototype.hasOwnProperty.call(parsed, k)) {
+              clean[k] = Boolean(parsed[k]);
+            }
+          });
+          state.checked = clean;
+        }
+      }
+    } catch (e) {}
+  }
+
+  function saveChecked() {
+    try {
+      window.localStorage.setItem(domainKey, JSON.stringify(state.checked));
+    } catch (e) {}
+  }
+
+  function isChecked(id) {
+    return Boolean(id) && Object.prototype.hasOwnProperty.call(state.checked, id) && Boolean(state.checked[id]);
+  }
+
+  function sanitizeMarkdownText(text) {
+    return String(text || "").replace(/```/g, "\\`\\`\\`").replace(/[\r\n\u2028\u2029]+/g, " ").trim();
+  }
+
+  function announce(msg) {
+    var el = toolbar.querySelector("[data-wb-status]");
+    if (el) el.textContent = msg;
+  }
+
+  function copyText(text, sourceEl, okMessage, onCopied) {
+    function done() {
+      announce(okMessage || "Copied to clipboard.");
+      if (typeof onCopied === "function") onCopied();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function() {
+        fallbackCopy(text, sourceEl, done);
+      });
+    } else {
+      fallbackCopy(text, sourceEl, done);
+    }
+  }
+
+  function fallbackCopy(text, sourceEl, onSuccess) {
+    try {
+      var sel = window.getSelection();
+      if (sourceEl && sel) {
+        var range = document.createRange();
+        range.selectNodeContents(sourceEl);
+        sel.removeAllRanges();
+        sel.addRange(range);
+        if (document.execCommand && document.execCommand("copy")) {
+          sel.removeAllRanges();
+          onSuccess();
+          return;
+        }
+        sel.removeAllRanges();
+      }
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var copied = Boolean(document.execCommand && document.execCommand("copy"));
+      document.body.removeChild(ta);
+      if (copied) {
+        onSuccess();
+      } else {
+        announce("Copy unavailable in this browser.");
+      }
+    } catch (e) {
+      announce("Copy unavailable in this browser.");
+    }
+  }
+
+  var findings = Array.prototype.slice.call(document.querySelectorAll(".finding-item"));
+  var checkboxes = Array.prototype.slice.call(document.querySelectorAll(".fix-checkbox"));
+  var categoryBlocks = Array.prototype.slice.call(document.querySelectorAll(".category-block"));
+
+  if (findings.length === 0) {
+    Array.prototype.slice.call(toolbar.querySelectorAll("[data-wb-findings-only]")).forEach(function(el) {
+      el.classList.add("wb-hidden");
+    });
+  }
+  if (checkboxes.length === 0) {
+    Array.prototype.slice.call(toolbar.querySelectorAll("[data-wb-checks-only]")).forEach(function(el) {
+      el.classList.add("wb-hidden");
+    });
+  }
+
+  function updateCounts() {
+    var counts = { all: findings.length, critical: 0, high: 0, medium: 0, low: 0 };
+    findings.forEach(function(item) {
+      var sev = (item.getAttribute("data-severity") || "").toLowerCase();
+      if (Object.prototype.hasOwnProperty.call(counts, sev)) counts[sev] += 1;
+    });
+    Object.keys(counts).forEach(function(key) {
+      var badge = toolbar.querySelector('[data-count-for="' + key + '"]');
+      if (badge) badge.textContent = String(counts[key]);
+    });
+  }
+
+  function updateProgress() {
+    var doneCount = 0;
+    checkboxes.forEach(function(cb) {
+      var id = cb.getAttribute("data-check-id") || "";
+      var isDone = isChecked(id);
+      cb.checked = isDone;
+      if (isDone) doneCount += 1;
+      var host = cb.closest(".finding-item, .action-check-item");
+      if (host) host.classList.toggle("is-resolved", isDone);
+    });
+    var progress = toolbar.querySelector("[data-wb-progress]");
+    if (progress) {
+      progress.textContent = String(doneCount) + " of " + String(checkboxes.length) + " fixes checked";
+    }
+  }
+
+  function applyFilters() {
+    var q = state.query.trim().toLowerCase();
+    var visibleCount = 0;
+    findings.forEach(function(item) {
+      var sev = (item.getAttribute("data-severity") || "").toLowerCase();
+      var cat = (item.getAttribute("data-category") || "").toLowerCase();
+      var text = (item.textContent || "").toLowerCase();
+      var okSev = state.severity === "all" || sev === state.severity;
+      var okCat = state.category === "all" || cat === state.category;
+      var okQuery = !q || text.indexOf(q) !== -1;
+      var matched = okSev && okCat && okQuery;
+      item.classList.toggle("wb-hidden", !matched);
+      if (matched) visibleCount += 1;
+    });
+
+    var isFiltering = state.severity !== "all" || state.category !== "all" || q.length > 0;
+    categoryBlocks.forEach(function(block) {
+      if (!isFiltering) {
+        block.classList.remove("wb-hidden");
+        return;
+      }
+      var catSlug = (block.getAttribute("data-category") || "").toLowerCase();
+      var blockItems = Array.prototype.slice.call(block.querySelectorAll(".finding-item"));
+      var hasVisible = blockItems.some(function(el) {
+        return !el.classList.contains("wb-hidden");
+      });
+      var matchesCatOnly = state.category !== "all" && catSlug === state.category && blockItems.length === 0 && state.severity === "all" && !q;
+      block.classList.toggle("wb-hidden", !(hasVisible || matchesCatOnly));
+    });
+
+    var emptyEl = document.querySelector("[data-wb-empty]");
+    if (emptyEl) {
+      emptyEl.classList.toggle("wb-hidden", !(isFiltering && findings.length > 0 && visibleCount === 0));
+    }
+  }
+
+  document.addEventListener("click", function(event) {
+    var target = event.target;
+    if (!target || !target.closest) return;
+
+    var pill = target.closest("[data-filter-severity]");
+    if (pill) {
+      state.severity = pill.getAttribute("data-filter-severity") || "all";
+      toolbar.querySelectorAll("[data-filter-severity]").forEach(function(btn) {
+        btn.classList.toggle("active", btn === pill);
+      });
+      applyFilters();
+      return;
+    }
+
+    var actionBtn = target.closest("[data-action]");
+    if (!actionBtn) return;
+    var action = actionBtn.getAttribute("data-action");
+
+    if (action === "copy-code") {
+      var card = actionBtn.closest(".fix-card");
+      var codeEl = card ? card.querySelector("pre.code-block code, pre.code-block") : null;
+      if (codeEl) {
+        var defaultLabel = actionBtn.getAttribute("data-default-label") || "Copy Snippet";
+        copyText(codeEl.textContent || "", codeEl, "Code snippet copied.", function() {
+          if (actionBtn._copyTimer) {
+            window.clearTimeout(actionBtn._copyTimer);
+          }
+          actionBtn.textContent = "Copied";
+          actionBtn._copyTimer = window.setTimeout(function() {
+            actionBtn.textContent = defaultLabel;
+            actionBtn._copyTimer = null;
+          }, 1600);
+        });
+      }
+      return;
+    }
+
+    if (action === "copy-remaining") {
+      var lines = ["# Remaining SEO Fixes", ""];
+      checkboxes.forEach(function(cb) {
+        var id = cb.getAttribute("data-check-id") || "";
+        if (isChecked(id)) return;
+        var title = sanitizeMarkdownText(cb.getAttribute("data-title") || "Action item");
+        var sev = sanitizeMarkdownText(cb.getAttribute("data-severity") || "");
+        var cat = sanitizeMarkdownText(cb.getAttribute("data-category-label") || "");
+        var prefix = sev ? "[" + sev.toUpperCase() + "] " : "";
+        var suffix = cat ? " (" + cat + ")" : "";
+        lines.push("- [ ] " + prefix + title + suffix);
+      });
+      if (lines.length === 2) lines.push("All tracked items are checked off.");
+      copyText(lines.join("\n"), null, "Remaining items copied as Markdown.");
+      return;
+    }
+
+    if (action === "toggle-theme") {
+      var root = document.documentElement;
+      var current = root.getAttribute("data-theme");
+      var isDark = current === "dark" || (!current && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      var next = isDark ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { window.localStorage.setItem(themeKey, next); } catch (e) {}
+      announce("Switched to " + next + " theme.");
+      return;
+    }
+
+    if (action === "print-pdf") {
+      window.print();
+    }
+  });
+
+  document.addEventListener("change", function(event) {
+    var target = event.target;
+    if (!target) return;
+    if (target.matches && target.matches("[data-filter-category]")) {
+      state.category = target.value || "all";
+      applyFilters();
+      return;
+    }
+    if (target.classList && target.classList.contains("fix-checkbox")) {
+      var id = target.getAttribute("data-check-id") || "";
+      if (id) {
+        state.checked[id] = Boolean(target.checked);
+        saveChecked();
+        updateProgress();
+      }
+    }
+  });
+
+  document.addEventListener("input", function(event) {
+    var target = event.target;
+    if (target && target.matches && target.matches("[data-filter-search]")) {
+      state.query = target.value || "";
+      applyFilters();
+    }
+  });
+
+  try {
+    var savedTheme = window.localStorage.getItem(themeKey);
+    if (savedTheme === "dark" || savedTheme === "light") {
+      document.documentElement.setAttribute("data-theme", savedTheme);
+    }
+  } catch (e) {}
+
+  loadChecked();
+  updateCounts();
+  updateProgress();
+  applyFilters();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+ "name": "Images",
+ "score": 65,
+ "weight": 5,
+ "what_works": [
+  "Only 1 of 130 sampled images is missing alt text",
+  "Images served from a dedicated media subdomain"
+ ],
+ "findings": [
+  {
+   "title": "Images lack width/height attributes",
+   "severity": "Medium",
+   "description": "92 of 130 sampled images (all 7 on the homepage) have no width/height attributes, which risks layout shift (CLS).",
+   "recommendation": "Make the theme output width/height (WordPress does this for images inserted through the editor; the theme's hard-coded images need it added).",
+   "effort": "Low",
+   "surface": "Codebase/CMS",
+   "verify_check": "images-missing-dimensions count drops"
+  }
+ ]
+}

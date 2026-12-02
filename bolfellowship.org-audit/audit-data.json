@@ -1,0 +1,935 @@
+{
+ "meta": {
+  "domain": "bolfellowship.org",
+  "url": "https://bolfellowship.org/",
+  "audit_date": "2026-12-02",
+  "pages_crawled": 66,
+  "html_pages": 66,
+  "sitemap_urls": 3007,
+  "data_sources": [
+   "curl via proxy (manual Stage 0)",
+   "page_checks.py --file",
+   "content_quality.py",
+   "seo_updates.py",
+   "WebSearch"
+  ],
+  "unavailable": [
+   "GSC",
+   "GA4",
+   "CrUX",
+   "PageSpeed Insights",
+   "DataForSEO",
+   "Playwright rendering",
+   "crawl_site.py",
+   "Backlink data"
+  ]
+ },
+ "summary": {
+  "health_score": 55,
+  "business_type": "Local church (Reformed Baptist) with a large sermon library (publisher)",
+  "top_findings": [
+   "www.bolfellowship.org returns Cloudflare error 1014",
+   "No structured data on any sampled page",
+   "Homepage has 77 words and doesn't say who the church is",
+   "SermonAudio outranks the site for the church's own name",
+   "782 thin taxonomy archives plus leftover '-copy' pages are indexable"
+  ],
+  "quick_wins": [
+   "Fix the www DNS/redirect",
+   "Paste Church JSON-LD into the site header",
+   "Add a homepage intro paragraph and a single H1",
+   "Fill the 20 missing meta descriptions",
+   "Unpublish '-copy' and stale conference pages"
+  ]
+ },
+ "categories": [
+  {
+   "name": "Technical SEO",
+   "score": 62,
+   "weight": 22,
+   "what_works": [
+    "HTTPS apex responds 200 via Cloudflare + WP Engine",
+    "XML sitemap index declared in robots.txt (9 child sitemaps, 3,007 URLs)",
+    "All 66 sampled pages return 200 with self-referencing canonicals",
+    "No noindex on any sampled page; real 404 returned for missing URLs",
+    "Trailing-slash variants 301 to canonical"
+   ],
+   "findings": [
+    {
+     "title": "www.bolfellowship.org is broken (Cloudflare error 1014)",
+     "severity": "High",
+     "description": "https://www.bolfellowship.org/ returns HTTP 403 with body 'error code: 1014' (CNAME Cross-User Banned). Anyone typing www, and any backlink using www, gets an error page instead of the site.",
+     "recommendation": "In Cloudflare DNS, point www at the WP Engine origin like the apex, then add a 301 redirect from www to https://bolfellowship.org/.",
+     "effort": "Low",
+     "surface": "Hosting/DNS",
+     "verify_check": "curl -sI https://www.bolfellowship.org/ returns 301 to https://bolfellowship.org/"
+    },
+    {
+     "title": "Index bloat from thin taxonomy archives",
+     "severity": "Medium",
+     "description": "The sitemap lists 562 scripture, 137 series, 69 speaker and 14 category archive URLs (782 of 3,007). Sampled archives have no meta description, 93-186 words, and 8-12 H1s each (e.g. /scripture/genesis/1/, /topics/uncategorized/).",
+     "recommendation": "Remove the scripture taxonomy from the sitemap and set it to noindex,follow (keep series and speakers, but give them intro text and descriptions). Delete or noindex /topics/uncategorized/.",
+     "effort": "Medium",
+     "surface": "Codebase/CMS",
+     "verify_check": "After 4-8 weeks, GSC Pages report shows fewer 'Crawled - currently not indexed' URLs"
+    },
+    {
+     "title": "Leftover duplicate and legacy pages are indexable",
+     "severity": "Medium",
+     "description": "These pages are in the page sitemap: /mens-conference-copy/, /mens-conference-2023-copy/, /constitution-copy-copy-copy/ (old constitution, 9,615 words), /2024-service-ministries/ (5 words), /mens-conference-2023/ (4 words), /mens-conference-2024/ (6 words).",
+     "recommendation": "Unpublish the '-copy' pages. 301 old conference pages to the current one, or set them to noindex. Keep one constitution URL with a clean slug like /constitution/.",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "Page sitemap no longer lists '-copy' URLs"
+    },
+    {
+     "title": "Crawl-delay: 10 throttles Bing",
+     "severity": "Low",
+     "description": "robots.txt sets Crawl-delay: 10. Google ignores it, but Bing (which feeds Copilot and ChatGPT search) honours it, which caps a full refresh of the 3,007 sitemap URLs at about 8 hours.",
+     "recommendation": "Remove Crawl-delay, or lower it to 1-2 if the host requires one. Collapse the dozens of redundant action~ Disallow lines into the wildcard rules.",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "Bing Webmaster Tools crawl stats increase"
+    },
+    {
+     "title": "No security headers on HTML responses",
+     "severity": "Low",
+     "description": "The homepage response has no Strict-Transport-Security, Content-Security-Policy, X-Content-Type-Options or Referrer-Policy header.",
+     "recommendation": "Enable HSTS (Cloudflare SSL/TLS > Edge Certificates) and add basic headers through Cloudflare Transform Rules.",
+     "effort": "Low",
+     "surface": "Hosting/DNS",
+     "verify_check": "curl -sI https://bolfellowship.org/ shows strict-transport-security"
+    },
+    {
+     "title": "WordPress user list is public via the REST API",
+     "severity": "Low",
+     "description": "/wp-json/wp/v2/users returns account names and slugs (e.g. 'BOL Secretary'). This isn't an SEO factor, but it helps brute-force login attempts.",
+     "recommendation": "Restrict the users endpoint with a security plugin or a WP Engine setting.",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "The endpoint returns 401/403"
+    }
+   ]
+  },
+  {
+   "name": "Content Quality",
+   "score": 58,
+   "weight": 23,
+   "what_works": [
+    "Substantive pages: Statement of Faith (1,028 words), The Gospel (463), Bible study (421), BOLD Class (458)",
+    "Blog devotionals run about 485-657 words with Scripture references in titles",
+    "1,667 sermons published with audio, a strong topical-authority asset",
+    "Clear doctrinal identity on /who-we-are/ (Reformed Baptist)"
+   ],
+   "findings": [
+    {
+     "title": "Homepage is thin and doesn't say who the church is",
+     "severity": "High",
+     "description": "The homepage has 77 words of body text. The H1s are a blog post title, 'Our Lord's Day sermon is online!' and 'Worship Service'. 'Bread of Life', 'church' and 'Reformed Baptist' don't appear in the body copy (title-relevance 0.2).",
+     "recommendation": "Add an intro block of about 100-150 words (fixes/05-copy-and-offsite.md section 1) with a single H1 naming the church.",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "page_checks shows word_count > 150 and title_relevance >= 0.5"
+    },
+    {
+     "title": "Over half the sampled pages are thin",
+     "severity": "Medium",
+     "description": "36 of 66 sampled pages have fewer than 200 words; the median is 182. Several sermon pages are 92-118 words of summary around a SermonAudio embed, and BOLD course pages are 27-32 words.",
+     "recommendation": "For sermons, add the scripture passage, a 150-300-word summary and the series/speaker context. Long term, consider transcripts (SermonAudio can export them). For BOLD course pages, add a 2-3 sentence class summary.",
+     "effort": "High",
+     "surface": "Codebase/CMS",
+     "verify_check": "Median sampled word count > 250 on re-audit"
+    },
+    {
+     "title": "Church plant page is out of date",
+     "severity": "Medium",
+     "description": "/kearny/ is titled 'Church Plant'. It leads with 'Risen Savior Church, North Arlington' but the body still says 'Bread of Life Kearny ... almost 4 years into our church plant'. The 'Christmas Hymn Sing \u2013 Kearny' event and Kearny prayer events keep the old name.",
+     "recommendation": "Rewrite the page for Risen Savior Church (fixes/05 section 3) and update event names.",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "Page title and H1 name Risen Savior Church"
+    },
+    {
+     "title": "Contact page has no crawlable content",
+     "severity": "Medium",
+     "description": "/contact-us/ has about 2 words of crawlable text in its main area. The form or widget isn't readable.",
+     "recommendation": "Add address, phone and service time as plain text (fixes/05 section 2).",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "View-source shows the address on /contact-us/"
+    }
+   ]
+  },
+  {
+   "name": "On-Page SEO",
+   "score": 60,
+   "weight": 20,
+   "what_works": [
+    "Every sampled page has a unique title (0 duplicate titles)",
+    "Homepage title and description are well formed (43 and 155 characters)",
+    "Language (en-US), viewport, charset and Open Graph tags present"
+   ],
+   "findings": [
+    {
+     "title": "30% of sampled pages have no meta description",
+     "severity": "Medium",
+     "description": "20 of 66 sampled pages have no meta description, including all sampled series, scripture, speaker and topic archives and several event and course pages.",
+     "recommendation": "Add descriptions through the SEO plugin. Set a template for taxonomy archives (fixes/04-titles-and-descriptions.csv).",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "Re-run page_checks: missing-meta-description = 0 on the sample"
+    },
+    {
+     "title": "Multiple H1s on archives, posts and the homepage",
+     "severity": "Low",
+     "description": "28 of 66 pages have more than one H1. Archives have 8-12 (one per sermon card) and the homepage has 3.",
+     "recommendation": "Change the theme's card titles from H1 to H2 or H3, keeping one H1 per page.",
+     "effort": "Medium",
+     "surface": "Codebase/CMS",
+     "verify_check": "h1_count == 1 on the homepage and archives"
+    },
+    {
+     "title": "Inconsistent title suffix and a few overlong titles",
+     "severity": "Low",
+     "description": "Titles end with either '| Bread of Life Fellowship Church' or '| BOLFC'. Three titles exceed 60 characters (max 82).",
+     "recommendation": "Pick one suffix site-wide ('| Bread of Life Fellowship') in the SEO plugin. Shorten long sermon titles.",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "Title length <= 60 across the sample"
+    },
+    {
+     "title": "Icon-only social links lack accessible names",
+     "severity": "Medium",
+     "description": "All 66 pages have 10 links with no text or label (Facebook, YouTube, SermonAudio and Twitter icons in the header and footer).",
+     "recommendation": "Add aria-label (e.g. 'Bread of Life Fellowship on YouTube') to icon links.",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "links-without-text = 0"
+    }
+   ]
+  },
+  {
+   "name": "Schema / Structured Data",
+   "score": 10,
+   "weight": 10,
+   "what_works": [
+    "Open Graph tags present for social sharing"
+   ],
+   "findings": [
+    {
+     "title": "No structured data anywhere",
+     "severity": "High",
+     "description": "0 of 66 sampled pages contain JSON-LD, so there's no Church/Organization entity, no WebSite, no BreadcrumbList, and nothing on sermons or events.",
+     "recommendation": "Deploy fixes/01-organization-schema.jsonld (Church) site-wide. Add the sermon template (fixes/02). Add Event schema to the events plugin output.",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "Rich Results Test detects Church/Organization on the homepage"
+    }
+   ]
+  },
+  {
+   "name": "Performance (CWV)",
+   "score": 70,
+   "weight": 10,
+   "what_works": [
+    "Cloudflare CDN with WP Engine page cache (x-cache HIT); homepage TTFB about 0.2 s",
+    "Lightweight homepage DOM (291 nodes, 61 KB HTML)"
+   ],
+   "findings": [
+    {
+     "title": "Uncached pages are slow to first byte",
+     "severity": "Low",
+     "description": "Sampled TTFB median 0.56 s, max 1.49 s. Archive and sermon pages appear to miss the cache.",
+     "recommendation": "Turn on Cloudflare APO (Automatic Platform Optimization) for WordPress, or increase WP Engine cache TTL for sermon pages.",
+     "effort": "Medium",
+     "surface": "Hosting/DNS",
+     "verify_check": "Median TTFB < 0.4 s on a re-fetch"
+    },
+    {
+     "title": "Render-blocking third-party jQuery and 8 stylesheets",
+     "severity": "Low",
+     "description": "The homepage loads jquery-3.3.1 from code.jquery.com plus theme scripts and 8 stylesheet links. No lab or field Core Web Vitals were measured in this audit.",
+     "recommendation": "Measure in PageSpeed Insights first. Then self-host or defer jQuery and combine CSS.",
+     "effort": "Medium",
+     "surface": "Codebase/CMS",
+     "verify_check": "PSI mobile LCP < 2.5 s"
+    }
+   ]
+  },
+  {
+   "name": "AI Search Readiness",
+   "score": 45,
+   "weight": 10,
+   "what_works": [
+    "AI crawlers aren't blocked (no GPTBot/ClaudeBot/Google-Extended rules)",
+    "Doctrinal pages are clearly written and quotable"
+   ],
+   "findings": [
+    {
+     "title": "Search engines prefer SermonAudio over the church's own site",
+     "severity": "High",
+     "description": "A web search for 'Bread of Life Fellowship Wayne NJ' returned SermonAudio pages as the top results; bolfellowship.org wasn't a top result. Directory results showed an old Yahoo email and a mix of Kearny and North Arlington locations.",
+     "recommendation": "Add Church schema with sameAs (fixes/01), link SermonAudio back to the site, and correct directory listings (fixes/05 section 4).",
+     "effort": "Medium",
+     "surface": "Off-Site Accounts",
+     "verify_check": "Re-run the same query in 30 days; bolfellowship.org appears in the top 3"
+    },
+    {
+     "title": "No llms.txt",
+     "severity": "Info",
+     "description": "/llms.txt returns 404. It's optional and Google ignores it.",
+     "recommendation": "Optional: add a short llms.txt that links Visit, Statement of Faith, Sermons and The Gospel.",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "/llms.txt returns 200"
+    }
+   ]
+  },
+  {
+   "name": "Images",
+   "score": 65,
+   "weight": 5,
+   "what_works": [
+    "Only 1 of 130 sampled images is missing alt text",
+    "Images served from a dedicated media subdomain"
+   ],
+   "findings": [
+    {
+     "title": "Images lack width/height attributes",
+     "severity": "Medium",
+     "description": "92 of 130 sampled images (all 7 on the homepage) have no width/height attributes, which risks layout shift (CLS).",
+     "recommendation": "Make the theme output width/height (WordPress does this for images inserted through the editor; the theme's hard-coded images need it added).",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "images-missing-dimensions count drops"
+    }
+   ]
+  }
+ ],
+ "keyword_opportunities": {
+  "data_source": "WebSearch (zero-paid-tool fallback)",
+  "note": "Search volume, difficulty and rank are unmeasured without GSC or a paid keyword tool; rows are SERP-inferred.",
+  "items": [
+   {
+    "keyword": "church Wayne NJ",
+    "cluster": "Local",
+    "intent": "Navigational",
+    "est_difficulty": "High (SERP-inferred)",
+    "opportunity": "High",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Not in top results (WebSearch)",
+    "serp_features": [],
+    "recommended_action": "Optimize existing URL",
+    "target_url": "https://bolfellowship.org/"
+   },
+   {
+    "keyword": "reformed baptist church Wayne NJ",
+    "cluster": "Local",
+    "intent": "Navigational",
+    "est_difficulty": "Low (SERP-inferred)",
+    "opportunity": "High",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Not observed (WebSearch)",
+    "serp_features": [],
+    "recommended_action": "Optimize existing URL",
+    "target_url": "https://bolfellowship.org/who-we-are/"
+   },
+   {
+    "keyword": "reformed baptist church Passaic County NJ",
+    "cluster": "Local",
+    "intent": "Navigational",
+    "est_difficulty": "Low (SERP-inferred)",
+    "opportunity": "High",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Not in top results (WebSearch)",
+    "serp_features": [],
+    "recommended_action": "Optimize existing URL",
+    "target_url": "https://bolfellowship.org/who-we-are/"
+   },
+   {
+    "keyword": "reformed baptist church near me",
+    "cluster": "Local",
+    "intent": "Navigational",
+    "est_difficulty": "Medium (SERP-inferred)",
+    "opportunity": "High",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Unmeasured",
+    "serp_features": [],
+    "recommended_action": "Optimize existing URL",
+    "target_url": "https://bolfellowship.org/visit/"
+   },
+   {
+    "keyword": "Bread of Life Fellowship Wayne NJ",
+    "cluster": "Brand",
+    "intent": "Navigational",
+    "est_difficulty": "Low (SERP-inferred)",
+    "opportunity": "High",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "SermonAudio outranks site (WebSearch)",
+    "serp_features": [],
+    "recommended_action": "Optimize existing URL",
+    "target_url": "https://bolfellowship.org/"
+   },
+   {
+    "keyword": "church service times Wayne NJ Sunday",
+    "cluster": "Local",
+    "intent": "Transactional",
+    "est_difficulty": "Medium (SERP-inferred)",
+    "opportunity": "Medium",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Unmeasured",
+    "serp_features": [],
+    "recommended_action": "Optimize existing URL",
+    "target_url": "https://bolfellowship.org/visit/"
+   },
+   {
+    "keyword": "expository preaching church NJ",
+    "cluster": "Local",
+    "intent": "Navigational",
+    "est_difficulty": "Medium (SERP-inferred)",
+    "opportunity": "Medium",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Unmeasured",
+    "serp_features": [],
+    "recommended_action": "Optimize existing URL",
+    "target_url": "https://bolfellowship.org/"
+   },
+   {
+    "keyword": "biblical counseling Wayne NJ",
+    "cluster": "Service",
+    "intent": "Commercial",
+    "est_difficulty": "Medium (SERP-inferred)",
+    "opportunity": "Medium",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Not in top results (WebSearch)",
+    "serp_features": [],
+    "recommended_action": "Optimize existing URL",
+    "target_url": "https://bolfellowship.org/bold-class/"
+   },
+   {
+    "keyword": "church North Arlington NJ",
+    "cluster": "Local (plant)",
+    "intent": "Navigational",
+    "est_difficulty": "Medium (SERP-inferred)",
+    "opportunity": "Medium",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Unmeasured",
+    "serp_features": [],
+    "recommended_action": "Optimize existing URL",
+    "target_url": "https://bolfellowship.org/kearny/"
+   },
+   {
+    "keyword": "church Kearny NJ",
+    "cluster": "Local (plant)",
+    "intent": "Navigational",
+    "est_difficulty": "Medium (SERP-inferred)",
+    "opportunity": "Low",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Unmeasured",
+    "serp_features": [],
+    "recommended_action": "Optimize existing URL",
+    "target_url": "https://bolfellowship.org/kearny/"
+   },
+   {
+    "keyword": "Daniel 6 sermon",
+    "cluster": "Sermons",
+    "intent": "Informational",
+    "est_difficulty": "High (SERP-inferred)",
+    "opportunity": "Medium",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Unmeasured",
+    "serp_features": [],
+    "recommended_action": "Optimize existing URL",
+    "target_url": "https://bolfellowship.org/sermons/"
+   },
+   {
+    "keyword": "1689 London Baptist Confession church New Jersey",
+    "cluster": "Doctrine",
+    "intent": "Navigational",
+    "est_difficulty": "Low (SERP-inferred)",
+    "opportunity": "Medium",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Unmeasured",
+    "serp_features": [],
+    "recommended_action": "Optimize existing URL",
+    "target_url": "https://bolfellowship.org/statement-of-faith/"
+   },
+   {
+    "keyword": "what is the gospel",
+    "cluster": "Gospel",
+    "intent": "Informational",
+    "est_difficulty": "High (SERP-inferred)",
+    "opportunity": "Low",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Unmeasured",
+    "serp_features": [],
+    "recommended_action": "Optimize existing URL",
+    "target_url": "https://bolfellowship.org/the-gospel/"
+   },
+   {
+    "keyword": "attributes of God study",
+    "cluster": "Teaching",
+    "intent": "Informational",
+    "est_difficulty": "Medium (SERP-inferred)",
+    "opportunity": "Medium",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Unmeasured",
+    "serp_features": [],
+    "recommended_action": "Optimize existing URL",
+    "target_url": "https://bolfellowship.org/"
+   },
+   {
+    "keyword": "men's conference NJ 2026 christian",
+    "cluster": "Events",
+    "intent": "Navigational",
+    "est_difficulty": "Low (SERP-inferred)",
+    "opportunity": "Medium",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Unmeasured",
+    "serp_features": [],
+    "recommended_action": "Optimize existing URL",
+    "target_url": "https://bolfellowship.org/mens-conference-copy-2-copy/"
+   },
+   {
+    "keyword": "ladies conference NJ church 2026",
+    "cluster": "Events",
+    "intent": "Navigational",
+    "est_difficulty": "Low (SERP-inferred)",
+    "opportunity": "Medium",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Unmeasured",
+    "serp_features": [],
+    "recommended_action": "Optimize existing URL",
+    "target_url": "https://bolfellowship.org/2026-ladies-conference-registration/"
+   },
+   {
+    "keyword": "Spanish church Wayne NJ / iglesia bautista reformada NJ",
+    "cluster": "Local",
+    "intent": "Navigational",
+    "est_difficulty": "Low (SERP-inferred)",
+    "opportunity": "Medium",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Unmeasured",
+    "serp_features": [],
+    "recommended_action": "Optimize existing URL",
+    "target_url": "https://bolfellowship.org/bold-course/membresia25-3/"
+   }
+  ]
+ },
+ "paa_and_questions": {
+  "data_source": "Question-mining fallback (live Google PAA box hidden in WebSearch)",
+  "items": [
+   {
+    "question": "What time is church on Sunday at Bread of Life Fellowship?",
+    "source_type": "inferred_question",
+    "intent": "Informational",
+    "funnel_stage": "BOFU",
+    "answered_on_site": true,
+    "target_url": "https://bolfellowship.org/visit/",
+    "serp_format": "Direct answer block"
+   },
+   {
+    "question": "What should I expect visiting a Reformed Baptist church?",
+    "source_type": "inferred_question",
+    "intent": "Informational",
+    "funnel_stage": "MOFU",
+    "answered_on_site": true,
+    "target_url": "https://bolfellowship.org/visit/",
+    "serp_format": "Direct answer block"
+   },
+   {
+    "question": "Is there parking / what address do I use for GPS?",
+    "source_type": "inferred_question",
+    "intent": "Informational",
+    "funnel_stage": "BOFU",
+    "answered_on_site": true,
+    "target_url": "https://bolfellowship.org/visit/",
+    "serp_format": "Direct answer block"
+   },
+   {
+    "question": "Is there a children's ministry or nursery?",
+    "source_type": "inferred_question",
+    "intent": "Informational",
+    "funnel_stage": "BOFU",
+    "answered_on_site": false,
+    "target_url": "https://bolfellowship.org/visit/",
+    "serp_format": "FAQ"
+   },
+   {
+    "question": "What does a Reformed Baptist church believe?",
+    "source_type": "inferred_question",
+    "intent": "Informational",
+    "funnel_stage": "TOFU",
+    "answered_on_site": true,
+    "target_url": "https://bolfellowship.org/statement-of-faith/",
+    "serp_format": "Direct answer block"
+   },
+   {
+    "question": "Can I watch the service online?",
+    "source_type": "inferred_question",
+    "intent": "Informational",
+    "funnel_stage": "MOFU",
+    "answered_on_site": true,
+    "target_url": "https://bolfellowship.org/stream/",
+    "serp_format": "Direct answer block"
+   },
+   {
+    "question": "Does the church offer biblical counseling?",
+    "source_type": "inferred_question",
+    "intent": "Informational",
+    "funnel_stage": "MOFU",
+    "answered_on_site": true,
+    "target_url": "https://bolfellowship.org/bold-class/",
+    "serp_format": "Direct answer block"
+   },
+   {
+    "question": "Are services available in Spanish?",
+    "source_type": "inferred_question",
+    "intent": "Informational",
+    "funnel_stage": "MOFU",
+    "answered_on_site": false,
+    "target_url": "https://bolfellowship.org/visit/",
+    "serp_format": "FAQ"
+   }
+  ]
+ },
+ "competitor_comparison": {
+  "selection_method": "Wayne-area church results and directories seen on 'church Wayne NJ' and 'reformed baptist church Passaic County NJ' WebSearch queries",
+  "competitors": [
+   "Wayne Presbyterian Church",
+   "Preakness Valley United Reformed Church",
+   "Trinity Baptist Church, Montville (tbcnj)"
+  ],
+  "dimensions": [
+   {
+    "dimension": "Presence in 'church Wayne NJ' results",
+    "your_site": "Only via SermonAudio",
+    "competitors": "Listed in several directories (FaithStreet, USA Churches, GriefShare)",
+    "winner": "Competitors"
+   },
+   {
+    "dimension": "Sermon library depth",
+    "your_site": "1,667 sermons with audio",
+    "competitors": "Mostly hosted only on SermonAudio",
+    "winner": "You"
+   },
+   {
+    "dimension": "Structured data / entity clarity",
+    "your_site": "None",
+    "competitors": "Unverified",
+    "winner": "Unknown"
+   }
+  ]
+ },
+ "content_gaps": [
+  {
+   "topic": "Plain-language 'What is a Reformed Baptist church?' explainer",
+   "gap_type": "Missing page",
+   "funnel_stage": "TOFU",
+   "why_it_matters": "Bridges the doctrinal identity to visitor searches",
+   "recommended_format": "Guide",
+   "priority": "Medium",
+   "effort": "Medium"
+  },
+  {
+   "topic": "Visitor FAQ (children, dress, length of service, Spanish, parking)",
+   "gap_type": "Thin coverage",
+   "funnel_stage": "BOFU",
+   "why_it_matters": "Answers first-time visitor questions directly",
+   "recommended_format": "FAQ section on /visit/",
+   "priority": "High",
+   "effort": "Low"
+  },
+  {
+   "topic": "Biblical counseling service page",
+   "gap_type": "Thin coverage",
+   "funnel_stage": "MOFU",
+   "why_it_matters": "No local church ranks for 'biblical counseling Wayne NJ'",
+   "recommended_format": "Service page",
+   "priority": "Medium",
+   "effort": "Medium"
+  },
+  {
+   "topic": "Sermon transcripts and summaries",
+   "gap_type": "Thin coverage",
+   "funnel_stage": "TOFU",
+   "why_it_matters": "Turns 1,667 audio pages into indexable, citable text",
+   "recommended_format": "Transcript + summary",
+   "priority": "High",
+   "effort": "High"
+  }
+ ],
+ "ai_readiness": {
+  "summary": "AI crawlers allowed; no schema or llms.txt; brand entity is unclear off-site.",
+  "score": 45,
+  "citability_score": 50,
+  "agentic_fraction": "Not measured (Lighthouse unavailable)",
+  "llms_txt": "Missing",
+  "crawlers": {
+   "GPTBot": "allowed (default)",
+   "ClaudeBot": "allowed (default)",
+   "Google-Extended": "allowed (default)",
+   "PerplexityBot": "allowed (default)"
+  }
+ },
+ "assistant_visibility": {
+  "tested_date": "2026-12-02",
+  "recheck_date": "2027-01-01",
+  "method": "Search & Entity Grounding Check (WebSearch Proxy)",
+  "disclaimer": "Point-in-time directional snapshot from one search engine; not Google rankings or live assistant answers.",
+  "queries": [
+   {
+    "query": "Bread of Life Fellowship Wayne NJ",
+    "query_type": "Brand",
+    "appeared": true,
+    "domain_cited": false,
+    "sources_cited": [
+     "sermonaudio.com",
+     "reformedreader.org"
+    ],
+    "factual_errors": "Directory lists bol_fellowship@yahoo.com; mixes Kearny and North Arlington locations"
+   },
+   {
+    "query": "church Wayne NJ",
+    "query_type": "Category",
+    "appeared": true,
+    "domain_cited": false,
+    "sources_cited": [
+     "sermonaudio.com/solo/breadoflife"
+    ],
+    "factual_errors": "None"
+   },
+   {
+    "query": "reformed baptist church Passaic County NJ expository preaching",
+    "query_type": "Category",
+    "appeared": false,
+    "domain_cited": false,
+    "sources_cited": [
+     "sermonaudio.com (other churches)"
+    ],
+    "factual_errors": "None"
+   },
+   {
+    "query": "biblical counseling Wayne NJ church",
+    "query_type": "Use-Case",
+    "appeared": false,
+    "domain_cited": false,
+    "sources_cited": [
+     "theravive.com",
+     "psychologytoday.com"
+    ],
+    "factual_errors": "None"
+   },
+   {
+    "query": "Louis Morales sermon Daniel bolfellowship",
+    "query_type": "Brand",
+    "appeared": false,
+    "domain_cited": false,
+    "sources_cited": [],
+    "factual_errors": "None"
+   }
+  ]
+ },
+ "offsite_entity": {
+  "canonical_name": "Bread of Life Fellowship",
+  "alternate_names": [
+   "Bread of Life Fellowship Church",
+   "BOLFC",
+   "Bread of Life Kearny"
+  ],
+  "profiles": [
+   {
+    "platform": "SermonAudio",
+    "url": "https://www.sermonaudio.com/broadcasters/breadoflife/",
+    "links_to_site": true,
+    "name_match": "Exact",
+    "facts_status": "Aligned",
+    "notes": "Outranks the site for brand queries"
+   },
+   {
+    "platform": "Directory",
+    "url": "https://reformedreader.org/rbnewjersey.htm",
+    "links_to_site": true,
+    "name_match": "Exact",
+    "facts_status": "Stale",
+    "notes": "Old Yahoo email"
+   },
+   {
+    "platform": "GBP",
+    "url": "Google Maps place 'Bread of Life Fellowship'",
+    "links_to_site": false,
+    "name_match": "Exact",
+    "facts_status": "Aligned",
+    "notes": "Ownership and website field not verified"
+   }
+  ],
+  "fact_contradictions": [
+   "Site /kearny/ calls the plant both 'Risen Savior Church, North Arlington' and 'Bread of Life Kearny'"
+  ]
+ },
+ "fix_kit": {
+  "fixes_dir": "fixes/",
+  "unconfirmed_facts": [
+   "TO CONFIRM: Google Business Profile ownership",
+   "TO CONFIRM: Risen Savior Church website",
+   "TO CONFIRM: host approval to remove Crawl-delay"
+  ],
+  "files": [
+   {
+    "filename": "01-organization-schema.jsonld",
+    "type": "jsonld",
+    "title": "Church JSON-LD",
+    "target": "Site-wide <head>",
+    "impact": "High",
+    "effort": "Low",
+    "ready_to_paste": true
+   },
+   {
+    "filename": "02-sermon-page-schema-template.jsonld",
+    "type": "jsonld",
+    "title": "Sermon page JSON-LD template",
+    "target": "Sermon single template",
+    "impact": "Medium",
+    "effort": "Medium",
+    "ready_to_paste": false
+   },
+   {
+    "filename": "03-robots.txt",
+    "type": "txt",
+    "title": "Cleaned robots.txt",
+    "target": "/robots.txt",
+    "impact": "Low",
+    "effort": "Low",
+    "ready_to_paste": false
+   },
+   {
+    "filename": "04-titles-and-descriptions.csv",
+    "type": "csv",
+    "title": "Titles and descriptions",
+    "target": "SEO plugin",
+    "impact": "Medium",
+    "effort": "Low",
+    "ready_to_paste": true
+   },
+   {
+    "filename": "05-copy-and-offsite.md",
+    "type": "md",
+    "title": "Homepage, contact, plant page copy and off-site fixes",
+    "target": "Pages + listings",
+    "impact": "High",
+    "effort": "Low",
+    "ready_to_paste": false
+   }
+  ]
+ },
+ "supplementary": {
+  "backlinks": {
+   "note": "Not measured: no Moz/Bing credentials; Common Crawl unreachable from this environment"
+  },
+  "sxo": {},
+  "visual_mobile": {
+   "note": "No screenshots: Chromium download blocked"
+  }
+ },
+ "limitations": [
+  "Sample of 66 of 3,007 sitemap URLs (all 36 pages + stratified posts, sermons, courses, events and taxonomies). Site-wide counts are extrapolated from the sample.",
+  "claude-seo's own crawler and renderer refused to run because this container has no local DNS (its SSRF guard resolves each host). Pages were fetched with curl through the proxy and analysed with the tool's file-based checks.",
+  "No JavaScript rendering, screenshots, Lighthouse, PageSpeed, CrUX, GSC, GA4 or backlink data.",
+  "Search checks used a general web search engine, not Google; treat as directional.",
+  "http:// redirects could not be tested (the proxy carries HTTPS only).",
+  "media.bolfellowship.org images weren't fetched; image file sizes and formats are unmeasured."
+ ],
+ "recheck": {
+  "target_date": "2027-01-01",
+  "checks": [
+   "curl -sI https://www.bolfellowship.org/ returns 301",
+   "Rich Results Test shows Church entity",
+   "Re-run the 5 search queries",
+   "Re-run page_checks on the same 66-URL sample"
+  ]
+ },
+ "action_plan": {
+  "phases": [
+   {
+    "name": "Phase 1: Critical Fixes",
+    "timeframe": "Week 1",
+    "items": [
+     "Fix www (Cloudflare 1014)",
+     "Add Church JSON-LD",
+     "Homepage intro + single H1",
+     "Contact page plain-text NAP"
+    ]
+   },
+   {
+    "name": "Phase 2: High-Impact Improvements",
+    "timeframe": "Weeks 2-3",
+    "items": [
+     "20 missing meta descriptions + taxonomy template",
+     "Unpublish -copy/legacy pages",
+     "Noindex scripture taxonomy",
+     "Rewrite /kearny/ for Risen Savior Church",
+     "Claim/verify GBP"
+    ]
+   },
+   {
+    "name": "Phase 3: Content & Authority",
+    "timeframe": "Month 2",
+    "items": [
+     "Sermon schema template",
+     "Expand sermon summaries / transcripts",
+     "Visitor FAQ",
+     "Biblical counseling page",
+     "Correct directory listings"
+    ]
+   },
+   {
+    "name": "Phase 4: Monitoring & Iteration",
+    "timeframe": "Ongoing",
+    "items": [
+     "Set up Google Search Console + Bing Webmaster Tools",
+     "Monthly page_checks on sample",
+     "30-day recheck"
+    ]
+   }
+  ]
+ },
+ "artifacts": {
+  "findings_dir": "findings/",
+  "screenshots_dir": "screenshots/",
+  "fixes_dir": "fixes/"
+ }
+}

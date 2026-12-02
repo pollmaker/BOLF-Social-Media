@@ -1,0 +1,48 @@
+{
+ "name": "On-Page SEO",
+ "score": 60,
+ "weight": 20,
+ "what_works": [
+  "Every sampled page has a unique title (0 duplicate titles)",
+  "Homepage title and description are well formed (43 and 155 characters)",
+  "Language (en-US), viewport, charset and Open Graph tags present"
+ ],
+ "findings": [
+  {
+   "title": "30% of sampled pages have no meta description",
+   "severity": "Medium",
+   "description": "20 of 66 sampled pages have no meta description, including all sampled series, scripture, speaker and topic archives and several event and course pages.",
+   "recommendation": "Add descriptions through the SEO plugin. Set a template for taxonomy archives (fixes/04-titles-and-descriptions.csv).",
+   "effort": "Low",
+   "surface": "Codebase/CMS",
+   "verify_check": "Re-run page_checks: missing-meta-description = 0 on the sample"
+  },
+  {
+   "title": "Multiple H1s on archives, posts and the homepage",
+   "severity": "Low",
+   "description": "28 of 66 pages have more than one H1. Archives have 8-12 (one per sermon card) and the homepage has 3.",
+   "recommendation": "Change the theme's card titles from H1 to H2 or H3, keeping one H1 per page.",
+   "effort": "Medium",
+   "surface": "Codebase/CMS",
+   "verify_check": "h1_count == 1 on the homepage and archives"
+  },
+  {
+   "title": "Inconsistent title suffix and a few overlong titles",
+   "severity": "Low",
+   "description": "Titles end with either '| Bread of Life Fellowship Church' or '| BOLFC'. Three titles exceed 60 characters (max 82).",
+   "recommendation": "Pick one suffix site-wide ('| Bread of Life Fellowship') in the SEO plugin. Shorten long sermon titles.",
+   "effort": "Low",
+   "surface": "Codebase/CMS",
+   "verify_check": "Title length <= 60 across the sample"
+  },
+  {
+   "title": "Icon-only social links lack accessible names",
+   "severity": "Medium",
+   "description": "All 66 pages have 10 links with no text or label (Facebook, YouTube, SermonAudio and Twitter icons in the header and footer).",
+   "recommendation": "Add aria-label (e.g. 'Bread of Life Fellowship on YouTube') to icon links.",
+   "effort": "Low",
+   "surface": "Codebase/CMS",
+   "verify_check": "links-without-text = 0"
+  }
+ ]
+}

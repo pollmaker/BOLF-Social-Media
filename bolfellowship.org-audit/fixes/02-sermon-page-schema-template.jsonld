@@ -1,0 +1,20 @@
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "@id": "{{permalink}}#sermon",
+  "name": "{{sermon_title}}",
+  "url": "{{permalink}}",
+  "datePublished": "{{sermon_date_iso8601}}",
+  "description": "{{sermon_description_first_160_chars}}",
+  "about": "{{bible_passage}}",
+  "author": {"@type": "Person", "name": "{{preacher_name}}", "url": "{{speaker_archive_url}}"},
+  "isPartOf": {"@type": "CreativeWorkSeries", "name": "{{series_name}}", "url": "{{series_archive_url}}"},
+  "publisher": {"@id": "https://bolfellowship.org/#church"},
+  "inLanguage": "en-US",
+  "associatedMedia": {
+    "@type": "AudioObject",
+    "name": "{{sermon_title}}",
+    "embedUrl": "{{sermonaudio_embed_url}}",
+    "uploadDate": "{{sermon_date_iso8601}}"
+  }
+}

@@ -1,0 +1,14 @@
+# Proposed bolfellowship.org/robots.txt
+# Keeps every existing site-owner rule; changes are marked.
+User-agent: *
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+# CHANGED: removed "Crawl-delay: 10". Google ignores it; Bing honours it, so
+# about 3,000 URLs refresh slowly. Delete this line only if the host (WP Engine) is fine with normal crawl rates.
+Disallow: /events/action~*/
+Disallow: /*controller=ai1ec_exporter_controller*
+Disallow: /*/action~*/
+# The many per-path action~ lines in the current file are already covered by
+# "/*/action~*/" above and can be dropped (test-event-page, calendar-old, etc.).
+
+Sitemap: https://bolfellowship.org/wp-sitemap.xml

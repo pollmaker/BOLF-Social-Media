@@ -1,0 +1,31 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Church",
+  "@id": "https://bolfellowship.org/#church",
+  "name": "Bread of Life Fellowship",
+  "alternateName": ["Bread of Life Fellowship Church", "BOLFC"],
+  "url": "https://bolfellowship.org/",
+  "logo": "https://media.bolfellowship.org/BOL_icon.png",
+  "image": "https://media.bolfellowship.org/BOL_icon.png",
+  "telephone": "+1-201-907-0300",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "1559 Hamburg Turnpike",
+    "addressLocality": "Wayne",
+    "addressRegion": "NJ",
+    "postalCode": "07470",
+    "addressCountry": "US"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 40.9660954,
+    "longitude": -74.2571442
+  },
+  "hasMap": "https://www.google.com/maps/place/Bread+of+Life+Fellowship/@40.9660549,-74.2568674,17z",
+  "sameAs": [
+    "https://www.facebook.com/bolfellowship",
+    "https://www.youtube.com/BOLFNJ",
+    "https://www.twitter.com/bolfnj",
+    "https://www.sermonaudio.com/broadcasters/breadoflife/"
+  ]
+}

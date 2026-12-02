@@ -1,0 +1,19 @@
+{
+ "name": "Schema / Structured Data",
+ "score": 10,
+ "weight": 10,
+ "what_works": [
+  "Open Graph tags present for social sharing"
+ ],
+ "findings": [
+  {
+   "title": "No structured data anywhere",
+   "severity": "High",
+   "description": "0 of 66 sampled pages contain JSON-LD, so there's no Church/Organization entity, no WebSite, no BreadcrumbList, and nothing on sermons or events.",
+   "recommendation": "Deploy fixes/01-organization-schema.jsonld (Church) site-wide. Add the sermon template (fixes/02). Add Event schema to the events plugin output.",
+   "effort": "Low",
+   "surface": "Codebase/CMS",
+   "verify_check": "Rich Results Test detects Church/Organization on the homepage"
+  }
+ ]
+}
