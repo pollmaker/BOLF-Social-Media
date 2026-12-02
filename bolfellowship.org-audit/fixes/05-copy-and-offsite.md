@@ -45,5 +45,5 @@ churches aren't confused in search.
 |---|---|---|
 | reformedreader.org NJ directory | Lists `bol_fellowship@yahoo.com` and an older location set | Email the directory maintainer with current address, phone and website |
 | SermonAudio broadcaster page | Outranks bolfellowship.org for "Bread of Life Fellowship Wayne NJ" | Make sure the SermonAudio profile links to https://bolfellowship.org/ and /visit/ |
-| Google Business Profile ("Bread of Life Fellowship", place link in site footer) | Not verified in this audit | **TO CONFIRM:** claim/verify, set the website to https://bolfellowship.org/, add Sunday 12 PM service hours, add photos |
+| Google Business Profile ("Bread of Life Fellowship", place link in site footer) | ✅ Claimed and verified 2 Dec 2026 | Check the website field is https://bolfellowship.org/; add the Sunday 12 PM service and photos |
 | Facebook, YouTube, Twitter | Not checked for consistency | Use the same name, "Bread of Life Fellowship", and the same address/phone everywhere |

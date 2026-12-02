@@ -19,7 +19,7 @@ Surfaces: **CMS** = WordPress admin or theme · **DNS** = Cloudflare/WP Engine �
 
 | # | Task | Priority | Surface | Effort | Unblocks / depends on | Verify | Leading indicator |
 |---|---|---|---|---|---|---|---|
-| 9 | Claim and verify the Google Business Profile: website, Sunday 12 PM hours, photos, Q&A | High | Off-site | Low | Depends on #2 (consistent name, address, phone) | GBP shows "Verified" | Map-pack views and calls |
+| 9 | ✅ **DONE 2 Dec 2026 (reported by the church):** Google Business Profile claimed and verified. Keep the name, address and phone identical to the website and schema; add photos and the Sunday 12 PM service over time | — | Off-site | — | Pairs with #2 | GBP shows "Verified" | Map-pack views and calls in GBP Performance |
 | 10 | Correct directory listings: reformedreader.org (old Yahoo email), SermonAudio linking to the site; add FaithStreet, 9Marks and Founders listings | Medium | Off-site | Low | Depends on #9 | Listings show the current details | Brand query shows bolfellowship.org in the top 3 |
 | 11 | Noindex the scripture taxonomy (562 URLs) and `/topics/uncategorized/`; give series and speaker archives intro text and descriptions | Medium | CMS | Medium | — | Taxonomy URLs drop out of the sitemap | GSC "Crawled – not indexed" falls |
 | 12 | Rewrite `/kearny/` for Risen Savior Church and rename the Kearny events | Medium | CMS | Low | TO CONFIRM: does the plant have its own site? | Title and H1 name Risen Savior Church | "church North Arlington NJ" impressions |

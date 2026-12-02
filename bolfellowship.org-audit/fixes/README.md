@@ -22,7 +22,7 @@ curl -sI https://www.bolfellowship.org/   # expect: location: https://bolfellows
 - Search Console: URL Inspection on the homepage, /visit/ and one sermon
 
 ## TO CONFIRM before publishing
-- Google Business Profile ownership and listed website
+- ~~Google Business Profile ownership~~ Done 2 Dec 2026
 - Whether Risen Savior Church has its own site
 - Hosting approval to drop `Crawl-delay`
 - No `openingHours` in the schema: worship times aren't business hours. Add an `Event` per service only if staff want it.

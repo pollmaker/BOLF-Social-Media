@@ -6,7 +6,7 @@
 
 Bread of Life Fellowship's site is technically sound at the core. HTTPS, the sitemap, canonicals and status codes are all healthy, and a 1,667-sermon library is an asset few local churches have. Search engines still struggle to tell who the church is. The homepage has 77 words and never names the church in body text, there's no structured data at all, and for the church's own name SermonAudio outranks the website.
 
-**The biggest lever:** make the church a clear entity. That means Church schema, a homepage intro and a single H1, consistent name, address and phone everywhere, and a verified Google Business Profile.
+**The biggest lever:** make the church a clear entity. That means Church schema, a homepage intro and a single H1, consistent name, address and phone everywhere. (The Google Business Profile was claimed and verified on 2 Dec 2026.)
 
 **Top 3 blockers**
 1. ~~**`www.bolfellowship.org` is broken.**~~ **Fixed 2 Dec 2026.** It used to return Cloudflare *error 1014*. It now 301-redirects to the apex, but in two hops (via `http://`). Pointing the redirect straight at `https://` is a small follow-up.

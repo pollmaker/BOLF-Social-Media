@@ -795,7 +795,7 @@
     "links_to_site": false,
     "name_match": "Exact",
     "facts_status": "Aligned",
-    "notes": "Ownership and website field not verified"
+    "notes": "Claimed and verified 2 Dec 2026 (reported by the church)"
    }
   ],
   "fact_contradictions": [
@@ -805,7 +805,6 @@
  "fix_kit": {
   "fixes_dir": "fixes/",
   "unconfirmed_facts": [
-   "TO CONFIRM: Google Business Profile ownership",
    "TO CONFIRM: Risen Savior Church website",
    "TO CONFIRM: host approval to remove Crawl-delay"
   ],
@@ -903,7 +902,7 @@
      "Unpublish -copy/legacy pages",
      "Noindex scripture taxonomy",
      "Rewrite /kearny/ for Risen Savior Church",
-     "Claim/verify GBP"
+     "DONE 2 Dec: Claim/verify GBP"
     ]
    },
    {
