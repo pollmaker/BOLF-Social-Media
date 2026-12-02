@@ -6,7 +6,7 @@ Surfaces: **CMS** = WordPress admin or theme · **DNS** = Cloudflare/WP Engine �
 
 | # | Task | Priority | Surface | Effort | Unblocks / depends on | Verify | Leading indicator |
 |---|---|---|---|---|---|---|---|
-| 1 | Fix `www` (Cloudflare error 1014): point `www` at the WP Engine origin and 301 it to the apex | High | DNS | Low | — | `curl -sI https://www.bolfellowship.org/` returns 301 | No 1014 errors; www backlinks resolve |
+| 1 | ✅ **DONE 2 Dec 2026:** `www` error 1014 fixed; it now 301-redirects to the apex and keeps the path. **Follow-up:** the redirect goes to `http://bolfellowship.org/` first, then to https (2 hops). Change the Cloudflare redirect target to `https://bolfellowship.org/${path}` | Low | DNS | Low | — | `curl -sI https://www.bolfellowship.org/` shows `location: https://bolfellowship.org/` | Single-hop redirect |
 | 2 | Paste Church JSON-LD site-wide (`fixes/01`) | High | CMS | Low | Unblocks entity and knowledge-panel signals | Rich Results Test / validator.schema.org | GSC Enhancements shows the entity |
 | 3 | Homepage: add the intro block and make "Bread of Life Fellowship" the only H1 (`fixes/05` §1) | High | CMS | Low | — | page_checks: words > 150, h1_count = 1 | Impressions for "church Wayne NJ" in GSC |
 | 4 | `/contact-us/`: add address, phone and service time as plain text (`fixes/05` §2) | Medium | CMS | Low | — | View source shows the address | — |
@@ -33,7 +33,7 @@ Surfaces: **CMS** = WordPress admin or theme · **DNS** = Cloudflare/WP Engine �
 
 ## 30-day recheck protocol (target: 1 January 2027)
 
-1. `curl -sI https://www.bolfellowship.org/` returns **301** to the apex.
+1. `curl -sI https://www.bolfellowship.org/` returns a **single 301 to `https://`** on the apex. (The 1014 error was fixed on 2 Dec 2026.)
 2. Rich Results Test on the homepage detects the **Church** entity with no errors.
 3. Re-run `page_checks.py` on the same 66-URL sample (`raw/sample-urls.txt`). Success means 0 missing descriptions, homepage words > 150 and h1_count = 1, and no `-copy` URLs in the sitemap.
 4. Re-run the 5 search checks:

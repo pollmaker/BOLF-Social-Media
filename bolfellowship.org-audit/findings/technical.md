@@ -1,6 +1,7 @@
-# Technical SEO: 62/100 (weight 22%)
+# Technical SEO: 70/100 (weight 22%)
 
 ## What works
+- www now 301-redirects to the apex with the path kept (fixed 2 Dec 2026)
 - HTTPS apex responds 200 via Cloudflare + WP Engine
 - XML sitemap index declared in robots.txt (9 child sitemaps, 3,007 URLs)
 - All 66 sampled pages return 200 with self-referencing canonicals
@@ -8,10 +9,10 @@
 - Trailing-slash variants 301 to canonical
 
 ## Findings
-### [High] www.bolfellowship.org is broken (Cloudflare error 1014)
-**Evidence:** https://www.bolfellowship.org/ returns HTTP 403 with body 'error code: 1014' (CNAME Cross-User Banned). Anyone typing www, and any backlink using www, gets an error page instead of the site.  
-**Fix:** In Cloudflare DNS, point www at the WP Engine origin like the apex, then add a 301 redirect from www to https://bolfellowship.org/.  
-**Effort:** Low · **Surface:** Hosting/DNS · **Verify:** curl -sI https://www.bolfellowship.org/ returns 301 to https://bolfellowship.org/
+### [Low] RESOLVED 2 Dec 2026: www.bolfellowship.org error 1014 fixed (redirect takes 2 hops)
+**Evidence:** Originally https://www.bolfellowship.org/ returned Cloudflare error 1014 (CNAME Cross-User Banned). Fixed the same day: www now returns a 301 and keeps the path. Remaining: the redirect goes to http://bolfellowship.org/ first, then to https (2 hops).  
+**Fix:** In the Cloudflare redirect rule, change the target to https://bolfellowship.org/${path} so www reaches the final URL in one hop.  
+**Effort:** Low · **Surface:** Hosting/DNS · **Verify:** curl -sI https://www.bolfellowship.org/ shows location: https://bolfellowship.org/
 
 ### [Medium] Index bloat from thin taxonomy archives
 **Evidence:** The sitemap lists 562 scripture, 137 series, 69 speaker and 14 category archive URLs (782 of 3,007). Sampled archives have no meta description, 93-186 words, and 8-12 H1s each (e.g. /scripture/genesis/1/, /topics/uncategorized/).  

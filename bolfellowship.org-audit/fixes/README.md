@@ -8,13 +8,12 @@
 | `04-titles-and-descriptions.csv` | WordPress SEO plugin title/description fields | Medium | Low | Yes |
 | `05-copy-and-offsite.md` | Homepage, /contact-us/, /kearny/, off-site listings | High | Low-Med | Partly (TO CONFIRM items) |
 
-**Not in a file, and the most urgent:** fix `www.bolfellowship.org`. It returns
-Cloudflare **error 1014 (CNAME Cross-User Banned)**. In Cloudflare DNS, point `www`
-at the same origin as the apex (WP Engine's record), or add a redirect rule from
-`www` to `https://bolfellowship.org/$1` (301). Then check it:
+**www subdomain: fixed 2 Dec 2026.** `www.bolfellowship.org` used to return Cloudflare
+error 1014. It now redirects. Remaining tweak: the redirect goes to `http://` first.
+Set the Cloudflare redirect rule target to `https://bolfellowship.org/${path}`, then check:
 
 ```
-curl -sI https://www.bolfellowship.org/   # expect 301 -> https://bolfellowship.org/
+curl -sI https://www.bolfellowship.org/   # expect: location: https://bolfellowship.org/
 ```
 
 ## Verification

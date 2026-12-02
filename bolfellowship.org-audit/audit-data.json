@@ -25,17 +25,17 @@
   ]
  },
  "summary": {
-  "health_score": 55,
+  "health_score": 56,
   "business_type": "Local church (Reformed Baptist) with a large sermon library (publisher)",
   "top_findings": [
-   "www.bolfellowship.org returns Cloudflare error 1014",
+   "RESOLVED: www error 1014 fixed; redirect still takes 2 hops (http then https)",
    "No structured data on any sampled page",
    "Homepage has 77 words and doesn't say who the church is",
    "SermonAudio outranks the site for the church's own name",
    "782 thin taxonomy archives plus leftover '-copy' pages are indexable"
   ],
   "quick_wins": [
-   "Fix the www DNS/redirect",
+   "Make the www redirect point straight to https (1 hop)",
    "Paste Church JSON-LD into the site header",
    "Add a homepage intro paragraph and a single H1",
    "Fill the 20 missing meta descriptions",
@@ -45,9 +45,10 @@
  "categories": [
   {
    "name": "Technical SEO",
-   "score": 62,
+   "score": 70,
    "weight": 22,
    "what_works": [
+    "www now 301-redirects to the apex with the path kept (fixed 2 Dec 2026)",
     "HTTPS apex responds 200 via Cloudflare + WP Engine",
     "XML sitemap index declared in robots.txt (9 child sitemaps, 3,007 URLs)",
     "All 66 sampled pages return 200 with self-referencing canonicals",
@@ -56,13 +57,13 @@
    ],
    "findings": [
     {
-     "title": "www.bolfellowship.org is broken (Cloudflare error 1014)",
-     "severity": "High",
-     "description": "https://www.bolfellowship.org/ returns HTTP 403 with body 'error code: 1014' (CNAME Cross-User Banned). Anyone typing www, and any backlink using www, gets an error page instead of the site.",
-     "recommendation": "In Cloudflare DNS, point www at the WP Engine origin like the apex, then add a 301 redirect from www to https://bolfellowship.org/.",
+     "title": "RESOLVED 2 Dec 2026: www.bolfellowship.org error 1014 fixed (redirect takes 2 hops)",
+     "severity": "Low",
+     "description": "Originally https://www.bolfellowship.org/ returned Cloudflare error 1014 (CNAME Cross-User Banned). Fixed the same day: www now returns a 301 and keeps the path. Remaining: the redirect goes to http://bolfellowship.org/ first, then to https (2 hops).",
+     "recommendation": "In the Cloudflare redirect rule, change the target to https://bolfellowship.org/${path} so www reaches the final URL in one hop.",
      "effort": "Low",
      "surface": "Hosting/DNS",
-     "verify_check": "curl -sI https://www.bolfellowship.org/ returns 301 to https://bolfellowship.org/"
+     "verify_check": "curl -sI https://www.bolfellowship.org/ shows location: https://bolfellowship.org/"
     },
     {
      "title": "Index bloat from thin taxonomy archives",
@@ -876,7 +877,7 @@
  "recheck": {
   "target_date": "2027-01-01",
   "checks": [
-   "curl -sI https://www.bolfellowship.org/ returns 301",
+   "curl -sI https://www.bolfellowship.org/ shows a single 301 to https://bolfellowship.org/",
    "Rich Results Test shows Church entity",
    "Re-run the 5 search queries",
    "Re-run page_checks on the same 66-URL sample"
@@ -888,7 +889,7 @@
     "name": "Phase 1: Critical Fixes",
     "timeframe": "Week 1",
     "items": [
-     "Fix www (Cloudflare 1014)",
+     "DONE 2 Dec: www fixed. Follow-up: redirect straight to https",
      "Add Church JSON-LD",
      "Homepage intro + single H1",
      "Contact page plain-text NAP"

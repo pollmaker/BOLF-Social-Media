@@ -1,6 +1,6 @@
 # SEO Audit: bolfellowship.org
 
-**Audit date:** 2 December 2026 · **Tool:** claude-seo v2.7.1 (AgriciDaniel/claude-seo) · **SEO Health Score: 55 / 100**
+**Audit date:** 2 December 2026 · **Tool:** claude-seo v2.7.1 (AgriciDaniel/claude-seo) · **SEO Health Score: 56 / 100** (updated 2 Dec 2026 after the www fix; originally 55)
 
 ## 1. Executive verdict
 
@@ -9,7 +9,7 @@ Bread of Life Fellowship's site is technically sound at the core. HTTPS, the sit
 **The biggest lever:** make the church a clear entity. That means Church schema, a homepage intro and a single H1, consistent name, address and phone everywhere, and a verified Google Business Profile.
 
 **Top 3 blockers**
-1. **`www.bolfellowship.org` is broken.** It returns Cloudflare *error 1014 (CNAME Cross-User Banned)*, so anyone who types "www." sees an error page.
+1. ~~**`www.bolfellowship.org` is broken.**~~ **Fixed 2 Dec 2026.** It used to return Cloudflare *error 1014*. It now 301-redirects to the apex, but in two hops (via `http://`). Pointing the redirect straight at `https://` is a small follow-up.
 2. **No structured data on any page.** 0 of 66 sampled pages have JSON-LD.
 3. **Thin, ambiguous homepage plus index bloat.** 782 thin taxonomy archives and leftover `-copy` pages are in the sitemap.
 
@@ -30,14 +30,14 @@ Bread of Life Fellowship's site is technically sound at the core. HTTPS, the sit
 
 | Category | Weight | Score | Weighted | Takeaway |
 |---|---|---|---|---|
-| Technical SEO | 22% | 62 | 13.6 | `www` is broken; 782 thin archives and `-copy` pages are indexable |
+| Technical SEO | 22% | 70 | 15.4 | `www` fixed (2-hop redirect); 782 thin archives and `-copy` pages are indexable |
 | Content Quality | 23% | 58 | 13.3 | Strong doctrinal pages and devotionals; thin homepage, sermons and contact page |
 | On-Page SEO | 20% | 60 | 12.0 | 30% of pages lack a meta description; up to 12 H1s per page |
 | Schema / Structured Data | 10% | 10 | 1.0 | None anywhere |
 | Performance (CWV) | 10% | 70 | 7.0 | Cached TTFB 0.2 s, uncached median 0.56 s; Core Web Vitals not measured |
 | AI Search Readiness | 10% | 45 | 4.5 | AI crawlers allowed, but the entity is unclear and SermonAudio is cited instead |
 | Images | 5% | 65 | 3.3 | Alt text is good (129 of 130); 92 of 130 have no dimensions |
-| **Total** | | | **55** | |
+| **Total** | | | **56** | |
 
 ## 4. Keyword opportunities and visitor questions
 
@@ -106,7 +106,7 @@ For "church Wayne NJ", results were dominated by directories (FaithStreet, USA C
 
 ## 7. Top copy-paste fixes (full files in `fixes/`)
 
-1. **Fix www.** Point `www` at the WP Engine origin in Cloudflare and 301 it to `https://bolfellowship.org/` (`fixes/README.md`).
+1. ~~**Fix www.**~~ Done 2 Dec 2026. Remaining: set the Cloudflare redirect target to `https://bolfellowship.org/${path}` so it's one hop.
 2. **Church JSON-LD** (`fixes/01-organization-schema.jsonld`):
    ```json
    {"@context":"https://schema.org","@type":"Church","name":"Bread of Life Fellowship",
@@ -121,8 +121,8 @@ For "church Wayne NJ", results were dominated by directories (FaithStreet, USA C
 
 ## 8. Category findings
 
-### Technical SEO (62)
-- **[High] `www` subdomain returns Cloudflare error 1014.** `HTTP/2 403 … error code: 1014`.
+### Technical SEO (70)
+- **[Resolved → Low] `www` subdomain.** It returned Cloudflare error 1014 at audit time. Fixed 2 Dec 2026: it now 301s to `http://bolfellowship.org/`, then to `https://` (2 hops). Point it straight at https.
 - **[Medium] Index bloat.** The sitemap lists 562 scripture, 137 series, 69 speaker and 14 category archives. Samples have no description, 93–186 words, and 8–12 H1s. `/topics/uncategorized/` is indexable.
 - **[Medium] Legacy and duplicate pages in the sitemap.** `/mens-conference-copy/`, `/mens-conference-2023-copy/`, `/constitution-copy-copy-copy/` (the old 9,615-word constitution), `/2024-service-ministries/` (5 words) and others.
 - **[Low] `Crawl-delay: 10`,** plus about 100 redundant `action~` Disallow lines and leftover `/test-event-page/` rules.
