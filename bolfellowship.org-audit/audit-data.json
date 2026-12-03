@@ -11,11 +11,11 @@
    "page_checks.py --file",
    "content_quality.py",
    "seo_updates.py",
-   "WebSearch"
+   "WebSearch",
+   "GA4 exports (1 Jan-3 Dec 2026)"
   ],
   "unavailable": [
    "GSC",
-   "GA4",
    "CrUX",
    "PageSpeed Insights",
    "DataForSEO",
@@ -78,7 +78,7 @@
      "title": "Leftover duplicate and legacy pages are indexable",
      "severity": "Medium",
      "description": "These pages are in the page sitemap: /mens-conference-copy/, /mens-conference-2023-copy/, /constitution-copy-copy-copy/ (old constitution, 9,615 words), /2024-service-ministries/ (5 words), /mens-conference-2023/ (4 words), /mens-conference-2024/ (6 words).",
-     "recommendation": "Unpublish the '-copy' pages. 301 old conference pages to the current one, or set them to noindex. Keep one constitution URL with a clean slug like /constitution/.",
+     "recommendation": "Correction from GA4 data: /constitution-copy-copy/ (154 views) and /mens-conference-copy-2-copy/ (live 2026 conference) are in use, so give them clean URLs with 301 redirects. Only /mens-conference-copy/ and /mens-conference-2023-copy/ (1 view each) can be removed. 301 old conference years to the current page or set them to noindex.",
      "effort": "Low",
      "surface": "Codebase/CMS",
      "verify_check": "Page sitemap no longer lists '-copy' URLs"
@@ -871,7 +871,8 @@
   "No JavaScript rendering, screenshots, Lighthouse, PageSpeed, CrUX, GSC, GA4 or backlink data.",
   "Search checks used a general web search engine, not Google; treat as directional.",
   "http:// redirects could not be tested (the proxy carries HTTPS only).",
-  "media.bolfellowship.org images weren't fetched; image file sizes and formats are unmeasured."
+  "media.bolfellowship.org images weren't fetched; image file sizes and formats are unmeasured.",
+  "GA4: about 80% of 2026 traffic is bot traffic (Singapore/China, 1280x1200, Direct, 0-2 s engagement). See ANALYTICS-INSIGHTS.md."
  ],
  "recheck": {
   "target_date": "2027-01-01",

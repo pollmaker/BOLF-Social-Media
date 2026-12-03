@@ -2,6 +2,8 @@
 
 **Audit date:** 2 December 2026 · **Tool:** claude-seo v2.7.1 (AgriciDaniel/claude-seo) · **SEO Health Score: 56 / 100** (updated 2 Dec 2026 after the www fix; originally 55)
 
+> **Update 3 Dec 2026:** Google Analytics data shows about 80% of the site's 2026 traffic is bots. See `ANALYTICS-INSIGHTS.md` for the real audience, and the revised `ACTION-PLAN.md`.
+
 ## 1. Executive verdict
 
 Bread of Life Fellowship's site is technically sound at the core. HTTPS, the sitemap, canonicals and status codes are all healthy, and a 1,667-sermon library is an asset few local churches have. Search engines still struggle to tell who the church is. The homepage has 77 words and never names the church in body text, there's no structured data at all, and for the church's own name SermonAudio outranks the website.
@@ -124,7 +126,7 @@ For "church Wayne NJ", results were dominated by directories (FaithStreet, USA C
 ### Technical SEO (70)
 - **[Resolved → Low] `www` subdomain.** It returned Cloudflare error 1014 at audit time. Fixed 2 Dec 2026: it now 301s to `http://bolfellowship.org/`, then to `https://` (2 hops). Point it straight at https.
 - **[Medium] Index bloat.** The sitemap lists 562 scripture, 137 series, 69 speaker and 14 category archives. Samples have no description, 93–186 words, and 8–12 H1s. `/topics/uncategorized/` is indexable.
-- **[Medium] Legacy and duplicate pages in the sitemap.** `/mens-conference-copy/`, `/mens-conference-2023-copy/`, `/constitution-copy-copy-copy/` (the old 9,615-word constitution), `/2024-service-ministries/` (5 words) and others.
+- **[Medium] Legacy and duplicate pages in the sitemap.** `/mens-conference-copy/`, `/mens-conference-2023-copy/`, `/constitution-copy-copy-copy/` (the old 9,615-word constitution), `/2024-service-ministries/` (5 words) and others. *Update 3 Dec (GA4):* `/constitution-copy-copy/` and `/mens-conference-copy-2-copy/` are live pages with real traffic. Move them to clean URLs with 301 redirects rather than deleting them.
 - **[Low] `Crawl-delay: 10`,** plus about 100 redundant `action~` Disallow lines and leftover `/test-event-page/` rules.
 - **[Low] No security headers** (HSTS, CSP, X-Content-Type-Options).
 - **[Low] WordPress users are listed publicly** at `/wp-json/wp/v2/users`. This is a security issue, not an SEO one.
