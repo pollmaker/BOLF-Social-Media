@@ -50,7 +50,34 @@ The spam landing pages in the report (`/writing-service`, `/help-writing-a-narra
 - **Page titles use three suffixes** ("| BOL Fellowship", "| BOLFC", "| Bread of Life Fellowship"), and some changed during the year. This splits the "Page title" report into duplicates; one suffix fixes the SEO issue and the reporting issue.
 - `/sermons/christ-died-2` (52 landings) returns **404**. Some link or bot still uses it, so redirect it to the right sermon.
 
-## 5. What changed in the plan because of this data
+## 5. Search Console and speed (Site Kit dashboard, 5 Nov – 2 Dec 2026)
+
+Search Console is **already connected through Site Kit**. Last 28 days:
+
+| Metric | Value | Reading |
+|---|---|---|
+| Search impressions | **8,700** (+115% vs. previous 28 days) | Google is showing the site much more often |
+| Search clicks | **85** (−20%) | …but people aren't clicking: about **1% CTR** |
+| Visitors from search | 104 | Organic search is the **most engaged** source (37% of engaged sessions) |
+| Key events | 0 | Nothing is tracked yet (plan item A3) |
+| **Mobile Largest Contentful Paint** | **8.0 s, Poor** (desktop 0.8 s) | Phones wait 8 seconds for the main content. Google's "good" threshold is 2.5 s |
+
+**Top search queries (clicks / impressions):**
+
+| Query | Clicks | Impr. | What it tells us |
+|---|---|---|---|
+| bread of life fellowship | 3 | 76 | **Only 4% of people searching your exact name click your site.** A brand query should get 30%+. Many churches share the name, and Google doesn't recognise this site as *the* Bread of Life Fellowship in Wayne |
+| bread of life | 1 | 95 | Generic name shared by many churches and ministries |
+| bread of life church / …fellowship church | 3 | 54 | Same brand-confusion problem |
+| did caiaphas really receive a prophecy / did caiaphas receive a prophecy from god | 3 | **211** | **Bible-question searches find your devotional posts.** That's the top impression source, which confirms the devotional strategy |
+| 1 samuel 4 21 22 | 0 | 6 | Passage searches surface posts too |
+| christmas eve church services | 1 | 1 | Seasonal local intent: worth a Christmas service page |
+
+**Top content (engaged reading):** homepage 374 views; Wayne Calendar 98 (1 min 39 s); Spiritual Blindness devotional 49 (**2 min 41 s**); Prayer, Planning and Executions devotional 45 (**3 min 10 s**); Leadership, Who We Are and Visit about 37–40 each (24–36 s); Kids' Cookie Bake 33 (4 min).
+
+Visitor locations still show Singapore at 42% and the US at 32%. Ashburn, VA (9.7% of returning visitors) is a data-centre location, so that's bots too.
+
+## 6. What changed in the plan because of this data
 
 | Change | Why |
 |---|---|
