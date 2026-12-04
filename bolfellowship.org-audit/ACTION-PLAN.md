@@ -8,6 +8,7 @@ Surfaces: **CMS** = WordPress admin or theme · **DNS** = Cloudflare/WP Engine �
 
 | Task | Date |
 |---|---|
+| Canonical tags added to the homepage, Sermons and Posts pages by Sola Sites (verified: each page has one correct self-canonical) | 4 Dec 2026 |
 | `www` error 1014 fixed. Follow-up: point the redirect straight at `https://bolfellowship.org/${path}` (it currently goes via `http://`, 2 hops) | 2 Dec 2026 |
 | Google Business Profile claimed and verified (reported by the church). Keep name, address and phone identical to the website | 2 Dec 2026 |
 
@@ -27,7 +28,7 @@ Without this, none of the SEO changes below can be measured.
 | # | Task | Priority | Surface | Effort | Evidence from GA4 | Verify |
 |---|---|---|---|---|---|---|
 | B1 | **Homepage intro block** and a single H1 (`fixes/05` §1) | High | CMS | Low | The homepage is the #1 landing page for real visitors (3,707 sessions, 27 s) | page_checks: words > 150, h1_count = 1 |
-| B2 | **Church JSON-LD** site-wide (`fixes/01`) so Google ties the site to the verified Business Profile | High | CMS | Low | Brand searches show SermonAudio, not the site | Rich Results Test detects Church |
+| B2 | **Church JSON-LD: not supported by Sola Sites (4 Dec 2026).** Lower priority now that the Google Business Profile is verified; it provides the same name, address and phone signal. Only option left: ask whether a **Custom HTML block** on the homepage may contain the `fixes/01` code (Google reads it anywhere on the page) | Low | CMS (Sola Sites) | Low | Brand searches show SermonAudio, not the site | Rich Results Test detects Church |
 | B3 | **"Join us Sunday" box** at the end of Who We Are, Leadership, Statement of Faith, The Gospel and every devotional post: time, address and a link to /visit/ | High | CMS | Low | These are the most-read human pages (40–60 s; posts 100–167 s) but have no clear next step | Clicks to /visit/ (key event from A3) |
 | B4 | **One title suffix** site-wide ("\| Bread of Life Fellowship"), plus the missing meta descriptions (`fixes/04`) | Medium | CMS | Low | Three suffixes are in use and split the GA reports | No "BOLFC" or "BOL Fellowship" suffix left |
 | B5 | **Fix broken and legacy URLs with 301 redirects** (don't delete pages in use): `/constitution-copy-copy/` → new `/constitution/`; `/mens-conference-copy-2-copy/` → `/mens-conference-2026/`; `/sermons/christ-died-2` (404, 52 landings) → the right sermon. Remove only `/mens-conference-copy/` and `/mens-conference-2023-copy/` | Medium | CMS | Low | Constitution 154 views; live 2026 conference page | Old URLs return 301 |
